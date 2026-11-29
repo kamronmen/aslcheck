@@ -310,7 +310,7 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
         {product.velocity_alert && (
           <div className="rounded-xl border border-[#1F1F23] border-l-2 border-l-[#F59E0B] bg-[#050507] p-4 flex flex-col sm:flex-row items-start gap-3 text-xs animate-in fade-in">
             <AlertTriangle className="h-4 w-4 text-[#F59E0B] shrink-0 mt-0.5" strokeWidth={2} />
-            <div className="flex-1 space-y-2">
+            <div className="flex-1 min-w-0 w-full space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-semibold tracking-tight text-[#F59E0B]">
                   GEO-RADAR & IMPOSSIBLE TRAVEL (ANOMALIYA)

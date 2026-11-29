@@ -159,7 +159,7 @@ export const UzbekistanGeoRadar: React.FC<UzbekistanGeoRadarProps> = ({
   const isVelocity = mode === 'impossible-travel';
 
   return (
-    <div className="rounded-xl border border-[#1F1F23] bg-black overflow-hidden">
+    <div className="rounded-xl border border-[#1F1F23] bg-black overflow-hidden w-full max-w-full">
       {/* Top Radar Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#18181B] bg-[#050507] px-3.5 py-2.5">
         <div className="flex items-center space-x-2">
@@ -331,9 +331,9 @@ export const UzbekistanGeoRadar: React.FC<UzbekistanGeoRadarProps> = ({
 
                 {/* City Name & Optional Timestamp Label */}
                 <text
-                  x={node.x}
+                  x={node.x > 490 ? node.x + 12 : node.x < 90 ? node.x - 12 : node.x}
                   y={node.y - 12}
-                  textAnchor="middle"
+                  textAnchor={node.x > 490 ? 'end' : node.x < 90 ? 'start' : 'middle'}
                   fill={isSelected ? '#FFFFFF' : '#D4D4D8'}
                   fontSize="10.5"
                   fontWeight={isSelected ? '700' : '600'}
@@ -351,7 +351,7 @@ export const UzbekistanGeoRadar: React.FC<UzbekistanGeoRadarProps> = ({
       {/* Selected Node Interactive Telemetry Footer */}
       {activeNode && (
         <div className="border-t border-[#18181B] bg-[#050507] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <div className="flex items-center space-x-2 min-w-0">
+          <div className="flex items-center space-x-2 min-w-0 flex-1 max-w-full">
             {activeNode.status === 'safe' ? (
               <ShieldCheck className="h-3.5 w-3.5 text-[#10B981] shrink-0" />
             ) : activeNode.status === 'critical' ? (
