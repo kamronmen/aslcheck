@@ -39,6 +39,7 @@ import { ProducerAuth } from './ProducerAuth';
 import { ProducerQuickAddPanel } from './ProducerQuickAddPanel';
 import { QrLabelCard } from './QrLabelCard';
 import { BatchQrModal } from './BatchQrModal';
+import { ProductScanHistoryModal } from './ProductScanHistoryModal';
 import { AudioPlayerButton } from './AudioPlayerButton';
 import { ScanAnalyticsChart } from './ScanAnalyticsChart';
 import { UzbekistanGeoRadar } from './UzbekistanGeoRadar';
@@ -73,6 +74,7 @@ export const ProducerPage: React.FC = () => {
 
   // Modals & Quick-Add Prefill
   const [selectedProductForQr, setSelectedProductForQr] = useState<ProductWithManufacturer | null>(null);
+  const [selectedProductForHistory, setSelectedProductForHistory] = useState<ProductWithManufacturer | null>(null);
   const [batchCreatedProducts, setBatchCreatedProducts] = useState<ProductWithManufacturer[]>([]);
   const [isBatchModalOpen, setIsBatchModalOpen] = useState(false);
   const [prefillDraft, setPrefillDraft] = useState<BulkDraftItem | null>(null);
@@ -540,11 +542,12 @@ export const ProducerPage: React.FC = () => {
                 return (
                   <div
                     key={p.id}
-                    className="rounded-xl border border-[#1F1F23] bg-[#050507] p-3.5 space-y-2.5"
+                    onClick={() => setSelectedProductForHistory(p)}
+                    className="rounded-xl border border-[#1F1F23] bg-[#050507] p-3.5 space-y-2.5 cursor-pointer hover:border-zinc-500 hover:bg-[#0c0c10] transition-all group"
                   >
                     {/* Top Row: Name + Status Pill */}
                     <div className="flex items-start justify-between gap-2">
-                      <div className="font-semibold text-xs sm:text-sm text-white break-words">
+                      <div className="font-semibold text-xs sm:text-sm text-white group-hover:text-emerald-400 transition-colors break-words">
                         {p.product_name}
                       </div>
                       <div className="shrink-0">
@@ -596,7 +599,7 @@ export const ProducerPage: React.FC = () => {
                         )}
                       </div>
 
-                      <div className="flex items-center space-x-1.5">
+                      <div className="flex items-center space-x-1.5" onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
                           onClick={() => handleDuplicateProduct(p)}
@@ -667,15 +670,22 @@ export const ProducerPage: React.FC = () => {
                       p.is_flagged || (p.scan_count || 0) > (p.max_safe_scans || 3);
 
                     return (
-                      <tr key={p.id} className="hover:bg-[#111114] transition-colors">
+                      <tr
+                        key={p.id}
+                        onClick={() => setSelectedProductForHistory(p)}
+                        className="hover:bg-[#141418] cursor-pointer transition-colors group"
+                      >
                         <td className="px-4 py-3.5 font-mono font-semibold text-white">
-                          <span className="rounded-md bg-black border border-[#1F1F23] px-2 py-0.5 break-all">
+                          <span className="rounded-md bg-black border border-[#1F1F23] px-2 py-0.5 break-all group-hover:border-zinc-500 transition-colors">
                             {p.serial_code}
                           </span>
                         </td>
 
                         <td className="px-4 py-3.5 font-medium">
-                          <div className="break-words">{p.product_name}</div>
+                          <div className="break-words group-hover:text-emerald-400 transition-colors flex items-center gap-1.5">
+                            <span>{p.product_name}</span>
+                            <span className="text-[10px] text-[#71717A] opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+                          </div>
                         </td>
 
                         <td className="px-4 py-3.5 text-[#71717A]">
@@ -727,7 +737,7 @@ export const ProducerPage: React.FC = () => {
                         </td>
 
                         <td className="px-4 py-3.5 text-right">
-                          <div className="inline-flex items-center space-x-1.5">
+                          <div className="inline-flex items-center space-x-1.5" onClick={(e) => e.stopPropagation()}>
                             <button
                               type="button"
                               onClick={() => handleDuplicateProduct(p)}
@@ -978,6 +988,14 @@ export const ProducerPage: React.FC = () => {
         product={selectedProductForQr}
         isOpen={Boolean(selectedProductForQr)}
         onClose={() => setSelectedProductForQr(null)}
+      />
+
+      {/* Product Scan History & Radar Map Modal */}
+      <ProductScanHistoryModal
+        product={selectedProductForHistory}
+        isOpen={Boolean(selectedProductForHistory)}
+        onClose={() => setSelectedProductForHistory(null)}
+        onOpenQr={(p) => setSelectedProductForQr(p)}
       />
 
       {/* Batch A4 QR Modal */}
