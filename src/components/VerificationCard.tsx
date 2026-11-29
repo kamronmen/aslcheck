@@ -52,6 +52,13 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
   const [justClaimed, setJustClaimed] = useState(false);
   const [copiedPromo, setCopiedPromo] = useState(false);
 
+  // Instant Cash Payout state (Payme/Click/Phone)
+  const [payoutCardNumber, setPayoutCardNumber] = useState('');
+  const [payoutPhone, setPayoutPhone] = useState('');
+  const [payoutMethod, setPayoutMethod] = useState<'card' | 'phone'>('card');
+  const [isPayingOut, setIsPayingOut] = useState(false);
+  const [payoutSuccess, setPayoutSuccess] = useState<{ amount: number; target: string } | null>(null);
+
   const handleCopyPromo = () => {
     try {
       void navigator.clipboard.writeText('ASL-BONUS-5');
@@ -60,6 +67,19 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
     } catch {
       // Ignore clipboard failure
     }
+  };
+
+  const handlePayoutSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isPayingOut) return;
+    setIsPayingOut(true);
+    setTimeout(() => {
+      setIsPayingOut(false);
+      setPayoutSuccess({
+        amount: 2500,
+        target: payoutMethod === 'card' ? payoutCardNumber || '8600 **** **** 4812' : payoutPhone || '+998 (90) ***-**-**',
+      });
+    }, 900);
   };
 
   // 2FA Scratch-PIN state
@@ -398,6 +418,89 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
                   </>
                 )}
               </button>
+            </div>
+
+            {/* Instant Real Cashback Payout Card */}
+            <div className="rounded-xl border border-dashed border-[#10B981]/40 bg-black/60 p-3.5 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2 text-xs text-white font-semibold">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#10B981]/20 text-[#10B981] text-[11px]">
+                    UZS
+                  </span>
+                  <span>Kafolatlangan Naqd Keshbek:</span>
+                </div>
+                <span className="font-mono text-sm font-bold text-[#10B981]">
+                  +2 500 so‘m
+                </span>
+              </div>
+
+              {payoutSuccess ? (
+                <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 p-2.5 text-xs text-[#10B981] flex items-center space-x-2">
+                  <CheckCircle className="h-4 w-4 shrink-0" strokeWidth={2} />
+                  <span>
+                    Keshbek o‘tkazildi! {payoutSuccess.amount.toLocaleString()} so‘m hisobingizga ({payoutSuccess.target}) yuborildi.
+                  </span>
+                </div>
+              ) : (
+                <form onSubmit={handlePayoutSubmit} className="space-y-2.5">
+                  <div className="flex items-center space-x-2 text-[11px]">
+                    <button
+                      type="button"
+                      onClick={() => setPayoutMethod('card')}
+                      className={`px-2.5 py-1 rounded-md border transition-all ${
+                        payoutMethod === 'card'
+                          ? 'border-[#10B981] bg-[#10B981]/20 text-white font-semibold'
+                          : 'border-[#1F1F23] bg-black text-[#71717A] hover:text-white'
+                      }`}
+                    >
+                      Karta (Uzcard / Humo)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPayoutMethod('phone')}
+                      className={`px-2.5 py-1 rounded-md border transition-all ${
+                        payoutMethod === 'phone'
+                          ? 'border-[#10B981] bg-[#10B981]/20 text-white font-semibold'
+                          : 'border-[#1F1F23] bg-black text-[#71717A] hover:text-white'
+                      }`}
+                    >
+                      Telefon hisobiga
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    {payoutMethod === 'card' ? (
+                      <input
+                        type="text"
+                        maxLength={19}
+                        value={payoutCardNumber}
+                        onChange={(e) => setPayoutCardNumber(e.target.value)}
+                        placeholder="8600 •••• •••• •••• (Uzcard / Humo)"
+                        className="flex-1 rounded-lg border border-[#1F1F23] bg-black px-3 py-2 text-xs font-mono text-white placeholder-[#52525B] focus:border-[#10B981] focus:outline-none"
+                      />
+                    ) : (
+                      <input
+                        type="tel"
+                        value={payoutPhone}
+                        onChange={(e) => setPayoutPhone(e.target.value)}
+                        placeholder="+998 (90) 123-45-67"
+                        className="flex-1 rounded-lg border border-[#1F1F23] bg-black px-3 py-2 text-xs font-mono text-white placeholder-[#52525B] focus:border-[#10B981] focus:outline-none"
+                      />
+                    )}
+                    <button
+                      type="submit"
+                      disabled={isPayingOut}
+                      className="inline-flex items-center justify-center space-x-1.5 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-black hover:bg-[#34D399] disabled:opacity-50 transition-colors shrink-0"
+                    >
+                      {isPayingOut ? (
+                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <span>Keshbekni yechib olish</span>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
             </div>
           </div>
         )}
