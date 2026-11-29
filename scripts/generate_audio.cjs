@@ -4,7 +4,7 @@ const path = require('path');
 // Read GEMINI_API_KEY from .env
 const dotenv = fs.readFileSync('.env', 'utf8');
 let apiKey = '';
-dotenv.split('\n').forEach(line => {
+dotenv.split('\n').forEach((line) => {
   const parts = line.split('=');
   if (parts[0].trim() === 'GEMINI_API_KEY') {
     apiKey = parts.slice(1).join('=').trim();
@@ -42,33 +42,33 @@ const pcmToWavBuffer = (pcmBuffer, sampleRate = 24000, numChannels = 1, bitDepth
 const scenes = [
   {
     id: 1,
-    title: 'Kirish',
-    text: "Assalomu alaykum! Bu — AslCheck PRO, O'zbekistonda mahsulotlar haqiqiyligini tekshirish va kontrafaktga qarshi kurashuvchi milliy sun'iy intellekt platformasi."
+    title: 'Nega aynan AslCheck PRO?',
+    text: "Ko'pchilik so'raydi: bu sayt o'zi nima qiladi va nega kerak? Tasavvur qiling: do'kondan dori, tog' asali yoki kitob oldingiz. U asliymi yoki podvalda qilingan soxta molmi — ko'z bilan ajratib bo'lmaydi. Oddiy QR-kod esa bir soniyada printerdan chiqarib ko'chiriladi. AslCheck PRO har bir tovarga soxtalashtirib bo'lmaydigan raqamli pasport beradi."
   },
   {
     id: 2,
-    title: 'Haqiqiy mahsulot tekshiruvi',
-    text: "Xaridor mahsulotdagi unikal kodni kiritadi yoki QR skaner qiladi. Bir soniyada rasmiy raqamli pasport ochiladi: yuz foiz haqiqiy, laboratoriya sertifikati va ishlab chiqaruvchi tasdiqlangan."
+    title: '2FA PIN & 5% Bonus',
+    text: "Xo'sh, qallob sotilmagan asl qadoqdan QR-kodni rasmga olib, yigirmata soxta qutiga yopishtirsa-chi? Qarang! Tashqi kod faqat ochiq ma'lumotni ko'rsatadi. Xaridor «Sotib oldim» ni bossa, darhol besh foiz bonus — «ASL-BONUS-5» faollashadi va kod unga band bo'ladi. To'liq tasdiqlash uchun esa qadoq ichidagi maxfiy PIN-kod, masalan yetti-to'rt-to'qqiz-ikki kiritilishi shart. Qallob ichki kodni bila olmaydi!"
   },
   {
     id: 3,
-    title: 'AI Ekspert va Tarkib Tahlili',
-    text: "O'rnatilgan Gemini sun'iy intellekti mahsulot tarkibini chuqur tahlil qiladi, allergenlarni tekshiradi va xaridor bilan o'zbek tilida bevosita ovozli muloqot qiladi."
+    title: 'Jonli Geo-Radar & Phishing',
+    text: "Agar nusxalangan kod bir vaqtda turli shaharlarda sotilsa-chi? Mana, jonli O'zbekiston Geo-Radar xaritasi! Bitta kod bir soat ichida Toshkent, Samarqand, Andijon va Buxoroda skanerlansa — tizim klon ehtimolini to'qson sakkiz foiz deb darhol ogohlantiradi. QR skaner esa soxta va begona havolalarni shu zahoti bloklaydi."
   },
   {
     id: 4,
-    title: 'Anti-Klon Ogohlantirishi',
-    text: "Agar firibgarlar bitta kodni nusxalab, soxta qadoqlarga yopishtirsa — tizim klonlangan kodni darhol aniqlaydi va qizil xavf signali bilan xaridorni ogohlantiradi."
+    title: 'Xaridorga Nima Beradi? (AI)',
+    text: "Oddiy xaridorga bu sayt nima beradi? Eng avvalo sog'liq va ishonch! Qadoqdagi mayda E-raqamlarni tushunish shart emas: AslCheck Yordamchi tarkibni va rasm bosma sifatini tahlil qilib, o'zbek tilida jonli ovoz bilan tushuntirib beradi. Xaridor uchun hammasi yuz foiz bepul!"
   },
   {
     id: 5,
-    title: 'B2B Kabinet va QR Generator',
-    text: "Ishlab chiqaruvchilar uchun qulay kabinet: sun'iy intellekt yoki Excel orqali bir soniyada yuzlab unikal QR-kodlar yaratish, skanerlash statistikasini kuzatish va chop etish imkoniyati."
+    title: 'Tadbirkorga Foyda & Mini Printer',
+    text: "Ishlab chiqaruvchiga-chi? Millionlik zavod uskunasi kerak emas! Kabinetga kiring: sun'iy intellekt bir gap bilan ma'lumot to'ldiradi, Excel orqali yuzlab kod yaratiladi va cho'ntakdagi ellik sakkiz millimetrli mini-printerdan chiqib, kitob yoki qutiga yopishtiriladi. Shikoyatlar radarida esa kontrafakt o'choqlari jonli xaritada ko'rinib turadi."
   },
   {
     id: 6,
-    title: 'Xulosa va Yakun',
-    text: "AslCheck PRO — milliy brendlarimiz himoyasi va xalqimiz salomatligi garovi. AslCheck nuqta vercel nuqta app!"
+    title: 'Xulosa — AslCheck PRO',
+    text: "Xulosa aniq: xaridor haqiqiy sifat va besh foiz bonus oladi, tadbirkor esa atigi yigirma besh so'm evaziga brendini klonlardan himoya qiladi. AslCheck PRO — tekshirdingizmi, demak bu yuz foiz asl!"
   }
 ];
 
@@ -77,7 +77,11 @@ async function generateSpeech(text, outPath) {
   const payload = {
     contents: [
       {
-        parts: [{ text: `Quyidagi o'zbekcha matnni aniq, jonli va professional diktor ohangida o'qib bering:\n\n${text}` }]
+        parts: [
+          {
+            text: `Quyidagi o'zbekcha matnni ishonchli, jonli, samimiy va professional taqdimotchi (pitch) ohangida, urg'ularni chiroyli qo'yib o'qib bering:\n\n${text}`
+          }
+        ]
       }
     ],
     generationConfig: {
@@ -118,7 +122,6 @@ async function generateSpeech(text, outPath) {
   }
 
   fs.writeFileSync(outPath, wavBuffer);
-  // Calculate duration in seconds: data bytes / (24000 * 2)
   const durationSec = (wavBuffer.length - 44) / 48000;
   return durationSec;
 }
@@ -128,22 +131,29 @@ async function run() {
   if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
   const timings = [];
-  console.log('Generating voiceover clips with Gemini TTS in Uzbek...');
+  let cumulativeStart = 0;
+  console.log('Generating updated pitch-style Uzbek voiceover with Gemini TTS...');
 
   for (const scene of scenes) {
     const filePath = path.join(outDir, `scene_${scene.id}.wav`);
     console.log(`[Scene ${scene.id}] ${scene.title}...`);
-    try {
-      const dur = await generateSpeech(scene.text, filePath);
-      console.log(`  -> Saved ${filePath} (${dur.toFixed(2)}s)`);
-      timings.push({ id: scene.id, title: scene.title, file: filePath, duration: dur });
-    } catch (e) {
-      console.error(`  -> Failed for scene ${scene.id}:`, e.message);
-    }
+    const dur = await generateSpeech(scene.text, filePath);
+    console.log(`  -> Saved ${filePath} (${dur.toFixed(2)}s, starts at ${cumulativeStart.toFixed(2)}s)`);
+    timings.push({
+      id: scene.id,
+      title: scene.title,
+      file: filePath,
+      start: Number(cumulativeStart.toFixed(2)),
+      duration: Number(dur.toFixed(2))
+    });
+    cumulativeStart += dur;
   }
 
   fs.writeFileSync(path.join(outDir, 'timings.json'), JSON.stringify(timings, null, 2));
-  console.log('Finished audio generation. Timings saved to video_assets/timings.json');
+  console.log(`Finished audio generation. Total duration: ${cumulativeStart.toFixed(2)}s`);
 }
 
-run();
+run().catch((err) => {
+  console.error('Audio generation failed:', err);
+  process.exit(1);
+});

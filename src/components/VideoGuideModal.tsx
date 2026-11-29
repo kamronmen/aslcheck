@@ -29,28 +29,33 @@ interface Chapter {
 const CHAPTERS: Chapter[] = [
   {
     time: 0,
-    label: 'Kirish & Bosh sahifa',
+    label: 'Nega AslCheck PRO?',
     icon: <ShieldCheck className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 12,
-    label: '100% Asl Pasport',
+    time: 23,
+    label: '2FA PIN & 5% Bonus',
     icon: <CheckCircle2 className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 26,
+    time: 55,
+    label: 'Jonli Geo-Radar & Phishing',
+    icon: <AlertTriangle className="h-3 w-3 text-zinc-400" />,
+  },
+  {
+    time: 80,
     label: 'AslCheck Yordamchi',
     icon: <Sparkles className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 38,
-    label: 'Anti-Klon Ogohlantirish',
-    icon: <AlertTriangle className="h-3 w-3 text-zinc-400" />,
+    time: 100,
+    label: '58mm Printer & B2B',
+    icon: <Factory className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 50,
-    label: 'B2B QR Generator',
-    icon: <Factory className="h-3 w-3 text-zinc-400" />,
+    time: 122,
+    label: 'Foyda & Xulosa',
+    icon: <ShieldCheck className="h-3 w-3 text-zinc-400" />,
   },
 ];
 
@@ -163,13 +168,14 @@ export const VideoGuideModal: React.FC<VideoGuideModalProps> = ({ isOpen, onClos
             </span>
             <span className="text-[10px] font-mono text-[#71717A]">
               {Math.floor(currentTime / 60)}:
-              {String(Math.floor(currentTime % 60)).padStart(2, '0')} / 1:11
+              {String(Math.floor(currentTime % 60)).padStart(2, '0')} / 2:17
             </span>
           </div>
 
           <div className="flex flex-nowrap sm:flex-wrap gap-1.5 sm:gap-2">
-            {CHAPTERS.map((ch) => {
-              const isActive = currentTime >= ch.time && currentTime < ch.time + 12;
+            {CHAPTERS.map((ch, idx) => {
+              const nextTime = CHAPTERS[idx + 1]?.time ?? 999;
+              const isActive = currentTime >= ch.time && currentTime < nextTime;
               return (
                 <button
                   key={ch.time}
