@@ -53,35 +53,40 @@ export const QrLabelCard: React.FC<QrLabelCardProps> = ({
 
       ctx.fillStyle = '#000000';
       ctx.textAlign = 'center';
-      ctx.font = 'bold 26px Inter, system-ui, sans-serif';
-      ctx.fillText('AslCheck PRO', 192, 42);
+      ctx.font = 'bold 24px Inter, system-ui, sans-serif';
+      ctx.fillText('AslCheck PRO', 192, 38);
 
-      // Divider under brand header
-      ctx.fillRect(32, 56, 320, 2);
+      // Product Name on 58mm label
+      ctx.font = 'bold 20px Inter, system-ui, sans-serif';
+      const cleanProdName = product.product_name.length > 24 ? product.product_name.slice(0, 22) + '...' : product.product_name;
+      ctx.fillText(cleanProdName, 192, 68);
+
+      // Divider under brand header & product name
+      ctx.fillRect(32, 80, 320, 2);
 
       // Draw crisp QR in center
-      const qrSize = 264;
+      const qrSize = 240;
       const qrX = (384 - qrSize) / 2;
       ctx.imageSmoothingEnabled = false;
-      ctx.drawImage(qrCanvas, qrX, 74, qrSize, qrSize);
+      ctx.drawImage(qrCanvas, qrX, 94, qrSize, qrSize);
 
       // Serial code
       ctx.font = 'bold 24px monospace';
-      ctx.fillText(product.serial_code, 192, 376);
+      ctx.fillText(product.serial_code, 192, 368);
 
       // Dashed divider line
       ctx.setLineDash([6, 4]);
       ctx.beginPath();
-      ctx.moveTo(32, 396);
-      ctx.lineTo(352, 396);
+      ctx.moveTo(32, 388);
+      ctx.lineTo(352, 388);
       ctx.strokeStyle = '#000000';
       ctx.lineWidth = 2;
       ctx.stroke();
       ctx.setLineDash([]);
 
       // Verification instruction
-      ctx.font = 'bold 20px Inter, system-ui, sans-serif';
-      ctx.fillText('Haqiqiyligini tekshiring', 192, 434);
+      ctx.font = 'bold 18px Inter, system-ui, sans-serif';
+      ctx.fillText('QR-kodni skaner qiling • Haqiqiyligini tekshiring', 192, 424);
 
       const link = document.createElement('a');
       link.download = `AslCheck-58mm-${product.serial_code}.png`;
@@ -213,6 +218,11 @@ export const QrLabelCard: React.FC<QrLabelCardProps> = ({
                 />
               </div>
 
+              {/* Action Prompt under QR */}
+              <div className="mt-2 text-xs font-bold text-emerald-400 font-mono tracking-wide">
+                QR-kodni skaner qiling • Haqiqiyligini tekshiring
+              </div>
+
               {/* Product Meta */}
               <div className="mt-4 w-full">
                 <div className="text-sm font-bold text-white truncate">
@@ -263,14 +273,19 @@ export const QrLabelCard: React.FC<QrLabelCardProps> = ({
                 id="printable-thermal-58mm"
                 className="mx-auto w-[232px] bg-white text-black rounded-lg border border-zinc-300 px-4 py-4 flex flex-col items-center text-center shadow-[0_14px_40px_rgba(0,0,0,0.65)]"
               >
-                <div className="w-full border-b-2 border-black pb-1.5 mb-3 text-xs font-extrabold tracking-wider uppercase text-black">
-                  AslCheck PRO
+                <div className="w-full border-b-2 border-black pb-1.5 mb-2.5 text-center">
+                  <div className="text-xs font-extrabold tracking-wider uppercase text-black">
+                    AslCheck PRO
+                  </div>
+                  <div className="text-[13px] font-bold text-black truncate mt-0.5">
+                    {product.product_name}
+                  </div>
                 </div>
 
                 <div ref={thermalQrRef} className="bg-white p-1">
                   <QRCodeCanvas
                     value={verificationUrl}
-                    size={164}
+                    size={160}
                     level="H"
                     marginSize={1}
                     bgColor="#FFFFFF"
@@ -278,12 +293,13 @@ export const QrLabelCard: React.FC<QrLabelCardProps> = ({
                   />
                 </div>
 
-                <div className="mt-2.5 w-full font-mono text-sm font-extrabold tracking-wider text-black">
+                <div className="mt-2 w-full font-mono text-sm font-extrabold tracking-wider text-black">
                   {product.serial_code}
                 </div>
 
-                <div className="mt-2 w-full border-t border-dashed border-black pt-1.5 text-[11px] font-bold text-black">
-                  Haqiqiyligini tekshiring
+                <div className="mt-2 w-full border-t border-dashed border-black pt-1.5 text-[11px] font-bold text-black space-y-0.5">
+                  <div>QR-kodni skaner qiling</div>
+                  <div className="text-[10px] font-medium text-zinc-800">Haqiqiyligini tekshiring</div>
                 </div>
               </div>
 

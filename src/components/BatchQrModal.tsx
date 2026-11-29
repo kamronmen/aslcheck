@@ -112,6 +112,10 @@ export const BatchQrModal: React.FC<BatchQrModalProps> = ({
                     />
                   </div>
 
+                  <div className="mt-1.5 text-[10px] font-mono font-semibold text-emerald-400">
+                    QR-kodni skaner qiling • Aslini tekshiring
+                  </div>
+
                   <div className="mt-3 w-full">
                     <div className="text-xs font-bold text-white truncate">
                       {p.product_name}
