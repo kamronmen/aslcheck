@@ -233,6 +233,7 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
 
   // 2. FOUND (AUTHENTIC OR SUSPICIOUS)
   const isAuthentic = currentStatus === 'AUTHENTIC';
+  const isSuspicious = !isAuthentic || Boolean(product.velocity_alert) || (product.scan_count || 0) > (product.max_safe_scans || 3);
   const manufacturer = product.manufacturers;
 
   return (
@@ -450,7 +451,17 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
               )}
             </div>
 
-            {!isPinVerified ? (
+            {isSuspicious ? (
+              <div className="rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 p-3.5 text-xs text-[#EF4444] space-y-1">
+                <div className="flex items-center space-x-2 font-semibold">
+                  <AlertOctagon className="h-4 w-4 shrink-0" strokeWidth={2} />
+                  <span>2FA Tasdiqlash Avtomatik Bloklandi (Klonlangan Kod)</span>
+                </div>
+                <p className="text-[11px] text-[#FCA5A5] leading-relaxed">
+                  Geo-Radar ushbu seriyada klonlanish yoki geografik anomaliya aniqlagani sababli tizim PIN orqali faollashtirishni muzlatdi. Qalbaki mahsulot xavfi!
+                </p>
+              </div>
+            ) : !isPinVerified ? (
               <form onSubmit={handleVerifyPin} className="space-y-2 pt-0.5">
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <div className="relative flex-1">
@@ -523,18 +534,27 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
                 <span>Ushbu mahsulotni xarid qildingizmi?</span>
               </div>
               <p className="text-[11px] text-[#71717A] mt-0.5 leading-relaxed">
-                Kodni o‘zingizga band qiling — boshqa hech kim ushbu kodni qayta faollashtirolmaydi.
+                {isSuspicious
+                  ? 'Klonlangan yoki shubhali mahsulot uchun bonus va band qilish tizimi to‘xtatilgan.'
+                  : 'Kodni o‘zingizga band qiling — boshqa hech kim ushbu kodni qayta faollashtirolmaydi.'}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={handleClaim}
-              disabled={isClaiming}
-              className="flex items-center justify-center space-x-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-black shadow-[0_0_28px_rgba(255,255,255,0.18)] hover:bg-[#F4F4F5] hover:shadow-[0_0_35px_rgba(255,255,255,0.28)] disabled:opacity-50 transition-all shrink-0 min-h-[42px]"
-            >
-              <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-              <span>{isClaiming ? 'Band qilinmoqda...' : 'Sotib oldim — Kodni band qilish'}</span>
-            </button>
+            {isSuspicious ? (
+              <div className="rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10 px-4 py-2.5 text-xs font-semibold text-[#EF4444] flex items-center space-x-1.5 shrink-0">
+                <ShieldAlert className="h-4 w-4" strokeWidth={2} />
+                <span>Bonuslar berilishi to‘xtatildi</span>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={handleClaim}
+                disabled={isClaiming}
+                className="flex items-center justify-center space-x-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-black shadow-[0_0_28px_rgba(255,255,255,0.18)] hover:bg-[#F4F4F5] hover:shadow-[0_0_35px_rgba(255,255,255,0.28)] disabled:opacity-50 transition-all shrink-0 min-h-[42px]"
+              >
+                <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+                <span>{isClaiming ? 'Band qilinmoqda...' : 'Sotib oldim — Kodni band qilish'}</span>
+              </button>
+            )}
           </div>
         )}
 
