@@ -126,6 +126,51 @@ const INITIAL_DEMO_LOGS: Record<string, ScanLog[]> = {
 const LOCAL_PRODUCTS_KEY = 'aslcheck_products_cache';
 const LOCAL_LOGS_KEY = 'aslcheck_logs_cache';
 const DEMO_SHOWCASE_KEY = 'aslcheck_demo_showcase_v1';
+const CLAIMED_LEDGER_KEY = 'aslcheck_claimed_ledger_v1';
+
+interface ClaimedLedgerEntry {
+  claimedAt: string;
+  cashbackPaid?: boolean;
+  payoutTarget?: string;
+}
+
+function getClaimedLedger(): Record<string, ClaimedLedgerEntry> {
+  try {
+    const raw = localStorage.getItem(CLAIMED_LEDGER_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, ClaimedLedgerEntry>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function getClaimedEntry(serialCode?: string): ClaimedLedgerEntry | null {
+  if (!serialCode) return null;
+  const key = serialCode.trim().toUpperCase();
+  return getClaimedLedger()[key] || null;
+}
+
+function markClaimedEntry(serialCode: string, claimedAt: string): void {
+  try {
+    const ledger = getClaimedLedger();
+    const key = serialCode.trim().toUpperCase();
+    ledger[key] = { ...ledger[key], claimedAt };
+    localStorage.setItem(CLAIMED_LEDGER_KEY, JSON.stringify(ledger));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function markCashbackPaid(serialCode: string, target: string): void {
+  try {
+    const ledger = getClaimedLedger();
+    const key = serialCode.trim().toUpperCase();
+    const existing = ledger[key] || { claimedAt: new Date().toISOString() };
+    ledger[key] = { ...existing, cashbackPaid: true, payoutTarget: target };
+    localStorage.setItem(CLAIMED_LEDGER_KEY, JSON.stringify(ledger));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 interface DemoShowcaseState {
   scans001: number;
@@ -429,9 +474,12 @@ export async function verifyProduct(rawCode: string): Promise<VerificationResult
             .limit(5);
 
           logs = logsData || [];
+          const ledgerEntry = getClaimedEntry(serialCode);
           finalProduct = enrichProductSecurityMetadata({
             ...rawProduct,
             scan_count: newScanCount,
+            is_claimed: Boolean(rawProduct.is_claimed || ledgerEntry),
+            claimed_at: rawProduct.claimed_at || ledgerEntry?.claimedAt || null,
           });
         }
 
@@ -521,20 +569,66 @@ export async function verifyProduct(rawCode: string): Promise<VerificationResult
 export async function claimProduct(
   productId: string,
   serialCode?: string
-): Promise<{ success: boolean; claimed_at: string }> {
+): Promise<{ success: boolean; alreadyClaimed?: boolean; claimed_at: string }> {
   const now = new Date().toISOString();
   const upperCode = serialCode?.trim().toUpperCase();
 
   if (upperCode === 'ASL-2026-001' || upperCode === 'ASL-2026-999') {
     const showcase = getDemoShowcaseState();
     if (upperCode === 'ASL-2026-001') {
+      if (showcase.isClaimed001) {
+        return {
+          success: false,
+          alreadyClaimed: true,
+          claimed_at: showcase.claimedAt001 || now,
+        };
+      }
       saveDemoShowcaseState({ ...showcase, isClaimed001: true, claimedAt001: now });
+      return { success: true, claimed_at: now };
     }
-    return { success: true, claimed_at: now };
+    return { success: false, alreadyClaimed: true, claimed_at: now };
+  }
+
+  // Prevent double claiming / double cashback via persistent ledger
+  if (upperCode) {
+    const existing = getClaimedEntry(upperCode);
+    if (existing) {
+      return {
+        success: false,
+        alreadyClaimed: true,
+        claimed_at: existing.claimedAt,
+      };
+    }
+  }
+
+  const products = getLocalProducts();
+  const idx = products.findIndex((p) => p.id === productId);
+  if (idx !== -1 && products[idx].is_claimed) {
+    return {
+      success: false,
+      alreadyClaimed: true,
+      claimed_at: products[idx].claimed_at || now,
+    };
   }
 
   if (isSupabaseConfigured) {
     try {
+      // Double-check live DB state before claiming
+      const { data: fresh } = await supabase
+        .from('products')
+        .select('is_claimed, claimed_at')
+        .eq('id', productId)
+        .maybeSingle();
+
+      if (fresh?.is_claimed) {
+        if (upperCode) markClaimedEntry(upperCode, fresh.claimed_at || now);
+        return {
+          success: false,
+          alreadyClaimed: true,
+          claimed_at: fresh.claimed_at || now,
+        };
+      }
+
       const { error } = await supabase
         .from('products')
         .update({
@@ -551,9 +645,11 @@ export async function claimProduct(
     }
   }
 
+  if (upperCode) {
+    markClaimedEntry(upperCode, now);
+  }
+
   // Update local storage cache
-  const products = getLocalProducts();
-  const idx = products.findIndex((p) => p.id === productId);
   if (idx !== -1) {
     products[idx] = {
       ...products[idx],
@@ -594,8 +690,6 @@ export async function verifyScratchPin(
       const showcase = getDemoShowcaseState();
       saveDemoShowcaseState({
         ...showcase,
-        isClaimed001: true,
-        claimedAt001: now,
         isPinVerified001: true,
       });
       return {

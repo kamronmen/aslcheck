@@ -26,7 +26,7 @@ import { AiCoreIcon, CloneAlertIcon, VerifiedSealIcon } from './Icons';
 import { AudioPlayerButton } from './AudioPlayerButton';
 import { UzbekistanGeoRadar } from './UzbekistanGeoRadar';
 import type { VerificationResult, ScanLog } from '../types';
-import { reportFakeProduct, claimProduct, verifyScratchPin } from '../lib/api';
+import { reportFakeProduct, claimProduct, verifyScratchPin, getClaimedEntry, markCashbackPaid } from '../lib/api';
 import { analyzeProductWithAi, type ProductAiAnalysis } from '../lib/ai';
 
 interface VerificationCardProps {
@@ -71,13 +71,26 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
 
   const handlePayoutSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isPayingOut) return;
+    if (isPayingOut || !product) return;
+    const existing = getClaimedEntry(product.serial_code);
+    if (existing?.cashbackPaid) {
+      setPayoutSuccess({
+        amount: 2500,
+        target: existing.payoutTarget || 'oldingi hisob',
+      });
+      return;
+    }
     setIsPayingOut(true);
+    const target =
+      payoutMethod === 'card'
+        ? payoutCardNumber.trim() || '8600 **** **** 4812'
+        : payoutPhone.trim() || '+998 (90) ***-**-**';
     setTimeout(() => {
+      markCashbackPaid(product.serial_code, target);
       setIsPayingOut(false);
       setPayoutSuccess({
         amount: 2500,
-        target: payoutMethod === 'card' ? payoutCardNumber || '8600 **** **** 4812' : payoutPhone || '+998 (90) ***-**-**',
+        target,
       });
     }, 900);
   };
@@ -135,13 +148,16 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
   // Handle Ownership Claim
   const handleClaim = async () => {
     if (!product || isClaiming || isClaimed) return;
+    if (product.scratch_pin && !isPinVerified) return;
     setIsClaiming(true);
     try {
       const res = await claimProduct(product.id, product.serial_code);
-      if (res.success) {
-        setIsClaimed(true);
-        setClaimedAt(res.claimed_at);
+      setIsClaimed(true);
+      setClaimedAt(res.claimed_at);
+      if (res.success && !res.alreadyClaimed) {
         setJustClaimed(true);
+      } else {
+        setJustClaimed(false);
       }
     } catch (err) {
       console.error('Claim error:', err);
@@ -509,7 +525,9 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
           <div className="rounded-xl border border-[#1F1F23] border-l-2 border-l-[#F59E0B] bg-[#050507] p-4 flex flex-col sm:flex-row items-start gap-3 text-xs">
             <ShieldAlert className="h-4 w-4 text-[#F59E0B] shrink-0 mt-0.5" strokeWidth={2} />
             <div className="leading-relaxed text-zinc-300">
-              <span className="font-semibold text-[#F59E0B]">Bu kod allaqachon xaridor tomonidan band qilingan.</span>{' '}
+              <span className="font-semibold text-[#F59E0B]">
+                Bu kod allaqachon band qilingan va keshbeki berilgan.
+              </span>{' '}
               Faollashtirilgan vaqti:{' '}
               <span className="font-mono text-white underline underline-offset-2">
                 {claimedAt
@@ -522,7 +540,7 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
                     })
                   : 'oldingi xaridor tomonidan'}
               </span>
-              . Agar bu rastadagi yopiq yangi qadoq bo‘lsa — qalbaki yoki nusxalangan bo‘lishi mumkin!
+              . Bitta mahsulotdan faqat 1 marta keshbek olish mumkin! Agar bu rastadagi yopiq yangi qadoq bo‘lsa — qalbaki yoki nusxalangan bo‘lishi mumkin!
             </div>
           </div>
         )}
@@ -639,13 +657,20 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
               <p className="text-[11px] text-[#71717A] mt-0.5 leading-relaxed">
                 {isSuspicious
                   ? 'Klonlangan yoki shubhali mahsulot uchun bonus va band qilish tizimi to‘xtatilgan.'
-                  : 'Kodni o‘zingizga band qiling — boshqa hech kim ushbu kodni qayta faollashtirolmaydi.'}
+                  : product.scratch_pin && !isPinVerified
+                  ? 'Avval yuqoridagi qadoq ichidagi 4 xonali 2FA PIN-kodni tasdiqlang — shundagina band qilish va +2 500 so‘m keshbek ochiladi.'
+                  : 'Kodni o‘zingizga band qiling va +2 500 so‘m keshbek oling — kod boshqa qayta faollashtirilmaydi.'}
               </p>
             </div>
             {isSuspicious ? (
               <div className="rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/10 px-4 py-2.5 text-xs font-semibold text-[#EF4444] flex items-center space-x-1.5 shrink-0">
                 <ShieldAlert className="h-4 w-4" strokeWidth={2} />
                 <span>Bonuslar berilishi to‘xtatildi</span>
+              </div>
+            ) : product.scratch_pin && !isPinVerified ? (
+              <div className="rounded-xl border border-[#27272A] bg-black px-4 py-2.5 text-xs font-medium text-[#71717A] flex items-center space-x-1.5 shrink-0">
+                <KeyRound className="h-3.5 w-3.5 text-zinc-500" strokeWidth={1.75} />
+                <span>Avval 2FA PIN tasdiqlang</span>
               </div>
             ) : (
               <button
@@ -655,7 +680,7 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
                 className="flex items-center justify-center space-x-2 rounded-xl bg-white px-5 py-3 text-xs font-semibold text-black shadow-[0_0_28px_rgba(255,255,255,0.18)] hover:bg-[#F4F4F5] hover:shadow-[0_0_35px_rgba(255,255,255,0.28)] disabled:opacity-50 transition-all shrink-0 min-h-[42px]"
               >
                 <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
-                <span>{isClaiming ? 'Band qilinmoqda...' : 'Sotib oldim — Kodni band qilish'}</span>
+                <span>{isClaiming ? 'Band qilinmoqda...' : 'Sotib oldim — Band qilish (+2 500 so‘m)'}</span>
               </button>
             )}
           </div>
