@@ -2,7 +2,7 @@ import React from 'react';
 import { CheckCircle2, Factory, Presentation, ArrowUpRight, Film } from 'lucide-react';
 import { AslBrandMark, AiCoreIcon } from './Icons';
 
-export const PRESENTATION_URL = 'https://share.gemini.google/5V0IB1DPWl83';
+export const PRESENTATION_URL = 'https://docs.google.com/presentation/d/1afjfMClE3crOAISua7GDp9_lCjnUrnmipyauGWdw0eE/edit?usp=drivesdk';
 
 export type NavTab = 'verify' | 'ai' | 'producer';
 
