@@ -595,14 +595,17 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
                       disabled={isPinVerifying}
                       className="w-full rounded-xl border border-[#1F1F23] bg-black py-2.5 pl-3.5 pr-28 font-mono text-sm tracking-widest text-white placeholder-[#52525B] focus:border-white/40 focus:outline-none transition-colors min-h-[42px]"
                     />
-                    <button
-                      type="button"
-                      onClick={() => setScratchPinInput(product.scratch_pin || '')}
-                      title="Demo PIN-kodni avtomatik kiritish"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-[#1F1F23] bg-[#0A0A0C] px-2 py-1 text-[10px] font-mono text-zinc-400 hover:text-white hover:border-zinc-500 transition-colors"
-                    >
-                      Demo: {product.scratch_pin}
-                    </button>
+                    {(product.serial_code === 'ASL-2026-001' ||
+                      product.serial_code === 'ASL-2026-999') && (
+                      <button
+                        type="button"
+                        onClick={() => setScratchPinInput(product.scratch_pin || '')}
+                        title="Demo PIN-kodni avtomatik kiritish"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-[#1F1F23] bg-[#0A0A0C] px-2 py-1 text-[10px] font-mono text-zinc-400 hover:text-white hover:border-zinc-500 transition-colors"
+                      >
+                        Demo: {product.scratch_pin}
+                      </button>
+                    )}
                   </div>
                   <button
                     type="submit"
