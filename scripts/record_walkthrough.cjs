@@ -167,13 +167,13 @@ async function main() {
           <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;">
             <div style="border:1px solid #1F1F23;border-radius:14px;background:#0A0A0C;padding:18px;">
               <div style="font-size:12px;font-family:ui-monospace,monospace;color:#10B981;margin-bottom:6px;">XARIDORGA (B2C)</div>
-              <div style="font-size:17px;font-weight:600;color:#FFFFFF;margin-bottom:6px;">100% Bepul + 5% Bonus</div>
-              <div style="font-size:13px;color:#A1A1AA;line-height:1.45;">1 soniyada sifat kafolati, AI ovozli tarkib tahlili va kodni band qilganda ASL-BONUS-5 kuponi.</div>
+              <div style="font-size:17px;font-weight:600;color:#FFFFFF;margin-bottom:6px;">100% Bepul + 5% Keshbek</div>
+              <div style="font-size:13px;color:#A1A1AA;line-height:1.45;">1 soniyada sifat kafolati, AI ovozli tahlil va 2FA PINdan so‘ng brend byudjetidan 1 martalik bonus.</div>
             </div>
             <div style="border:1px solid #1F1F23;border-radius:14px;background:#0A0A0C;padding:18px;">
               <div style="font-size:12px;font-family:ui-monospace,monospace;color:#F59E0B;margin-bottom:6px;">TADBIRKORGA (B2B)</div>
               <div style="font-size:17px;font-weight:600;color:#FFFFFF;margin-bottom:6px;">25 so‘mdan • 58mm Printer</div>
-              <div style="font-size:13px;color:#A1A1AA;line-height:1.45;">Millionlik uskunasiz 100 ta QR + 2FA PIN, cho‘ntak mini-printeri va jonli klon radari.</div>
+              <div style="font-size:13px;color:#A1A1AA;line-height:1.45;">Partiya QR + noyob ichki PIN, 58mm cho‘ntak stikerlari, skaner xaritasi va avto-blok.</div>
             </div>
             <div style="border:1px solid #1F1F23;border-radius:14px;background:#0A0A0C;padding:18px;">
               <div style="font-size:12px;font-family:ui-monospace,monospace;color:#FAFAFA;margin-bottom:6px;">BOZORGA (B2G)</div>
@@ -260,9 +260,10 @@ async function main() {
   }
 
   console.log('Opening https://aslcheck-uz.vercel.app/ cleanly before timing start...');
-  await page.goto('https://aslcheck-uz.vercel.app/', { waitUntil: 'networkidle' });
+  await page.goto('https://aslcheck-uz.vercel.app/', { waitUntil: 'domcontentloaded', timeout: 45000 });
   await page.evaluate(() => sessionStorage.removeItem('aslcheck_demo_showcase_overrides_v1'));
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.reload({ waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.locator('button:has-text("ASL-2026-001")').first().waitFor({ state: 'visible', timeout: 20000 });
   await page.waitForTimeout(500);
 
   // T0 starts right when visual sync begins!
@@ -296,53 +297,63 @@ async function main() {
   await waitUntilElapsed((s1.start + s1.duration) * 1000, t0);
 
   // =========================================================================
-  // SCENE 2: 20 ta soxta qutiga ko'chirsa-chi? -> ASL-BONUS-5 + 2FA PIN 7492
+  // SCENE 2: 2FA PINsiz Keshbek Yo'q -> Avval 2FA PIN (7492) -> 1x Sotib oldim
   // =========================================================================
-  console.log('[Scene 2] 2FA PIN & 5% Bonus...');
+  console.log('[Scene 2] 2FA PINsiz Keshbek Yoq...');
   await page.evaluate(() => {
     window.__updateAslHud?.({
-      badge: '02 / ANTI-KLON YECHIMI',
-      question: 'SAVOL: Qallob QR-kodni rasmga olib, 20 ta soxta qutiga ko‘chirsa-chi?',
-      answer: '1) Xaridor «Sotib oldim» ni bosib 5% bonus (ASL-BONUS-5) oladi va kod qulflanadi. 2) Ichki 2FA PIN (7492) faqat asl qutida bor!',
-      chapterText: '02 / 06 • 2FA Skretch-PIN & 5% Bonus',
+      badge: '02 / 2FA PIN & KESHBEK QULFI',
+      question: 'SAVOL: Qallob tashqi QR-kodni ko‘chirsa yoki qayta skaner qilib keshbek olsa-chi?',
+      answer: '1) Avval quti ichidagi 2FA PIN (7492) tasdiqlanadi — PINsiz keshbek berilmaydi! 2) «Sotib oldim» faqat 1 marta ishlaydi.',
+      chapterText: '02 / 06 • 2FA PINsiz Keshbek Yo‘q',
       showQa: true
     });
   });
 
   const asl001Btn = page.locator('button:has-text("ASL-2026-001")').first();
-  await moveAndClick(asl001Btn, 1600);
+  await moveAndClick(asl001Btn, 600);
 
-  // Scroll to Claim & 2FA PIN area
-  const claimBtn = page.locator('button:has-text("Sotib oldim")').first();
-  if (await claimBtn.isVisible().catch(() => false)) {
-    await claimBtn.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(900);
-    await moveAndClick(claimBtn, 2200);
+  // Wait for product card & locked claim hint
+  const pinLockHint = page.locator('text=Avval 2FA PIN tasdiqlang').first();
+  await pinLockHint.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
+  if (await pinLockHint.isVisible().catch(() => false)) {
+    await pinLockHint.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1200);
   }
 
   // Click Demo: 7492 and Tasdiqlash
   const demoPinBtn = page.locator('button[title="Demo PIN-kodni avtomatik kiritish"]').first();
+  await demoPinBtn.waitFor({ state: 'visible', timeout: 6000 }).catch(() => {});
   if (await demoPinBtn.isVisible().catch(() => false)) {
     await demoPinBtn.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(700);
-    await moveAndClick(demoPinBtn, 800);
+    await page.waitForTimeout(500);
+    await moveAndClick(demoPinBtn, 600);
     const verifyPinBtn = page.locator('button:has-text("Tasdiqlash")').first();
-    await moveAndClick(verifyPinBtn, 2200);
+    await moveAndClick(verifyPinBtn, 1400);
   }
 
-  await page.evaluate(() => window.scrollBy({ top: 180, behavior: 'smooth' }));
+  // Now Claim button is unlocked -> click Sotib oldim once -> 5% bonus ASL-BONUS-5
+  const claimBtn = page.locator('button:has-text("Sotib oldim")').first();
+  await claimBtn.waitFor({ state: 'visible', timeout: 6000 }).catch(() => {});
+  if (await claimBtn.isVisible().catch(() => false)) {
+    await claimBtn.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    await moveAndClick(claimBtn, 1600);
+  }
+
+  await page.evaluate(() => window.scrollBy({ top: 150, behavior: 'smooth' }));
   await waitUntilElapsed((s2.start + s2.duration) * 1000, t0);
 
   // =========================================================================
-  // SCENE 3: Jonli O'zbekiston Geo-Radar Xaritasi & Phishing Himoyasi
+  // SCENE 3: Jonli Geo-Radar, Avto-Blok (ASL-2026-999) & FAKE-000
   // =========================================================================
-  console.log('[Scene 3] Jonli Geo-Radar & Phishing...');
+  console.log('[Scene 3] Geo-Radar, Avto-Blok & FAKE-000...');
   await page.evaluate(() => {
     window.__updateAslHud?.({
-      badge: '03 / JONLI GEO-RADAR & PHISHING',
-      question: 'SAVOL: Nusxalangan kod bir vaqtda turli shaharlarda sotilsa-chi?',
-      answer: 'Impossible Travel Radari 4 viloyatdagi sakrashni xaritada ushlaydi (98% xavf). Skaner begona phishing havolalarni bloklaydi!',
-      chapterText: '03 / 06 • Jonli Geo-Radar & Phishing',
+      badge: '03 / GEO-RADAR & AVTO-BLOK',
+      question: 'SAVOL: Nusxalangan kod bir vaqtda turli shaharlarda skanerlansa-chi?',
+      answer: 'Geo-Radar anomaliyani aniqlab 2FA PINni AVTOMATIK BLOKLAYDI va keshbekni muzlatadi. Ro‘yxatda yo‘q kodlar darhol rad etiladi.',
+      chapterText: '03 / 06 • Geo-Radar & Avto-Blok',
       showQa: true
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -350,35 +361,35 @@ async function main() {
   await page.waitForTimeout(700);
 
   const asl999Btn = page.locator('button:has-text("ASL-2026-999")').first();
-  await moveAndClick(asl999Btn, 1800);
+  await moveAndClick(asl999Btn, 600);
 
-  // Scroll cleanly to Live Geo-Radar Map and click city buttons
+  // Wait for Live Geo-Radar Map and click city buttons
   const radarHeader = page.locator('text=Jonli Geo-Radar').first();
+  await radarHeader.waitFor({ state: 'visible', timeout: 10000 }).catch(() => {});
   if (await radarHeader.isVisible().catch(() => false)) {
     await radarHeader.scrollIntoViewIfNeeded();
-    await page.waitForTimeout(900);
+    await page.waitForTimeout(700);
     const samBtn = page.locator('button:has-text("Samarqand")').first();
-    if (await samBtn.isVisible().catch(() => false)) await moveAndClick(samBtn, 1100);
+    if (await samBtn.isVisible().catch(() => false)) await moveAndClick(samBtn, 850);
     const andBtn = page.locator('button:has-text("Andijon")').first();
-    if (await andBtn.isVisible().catch(() => false)) await moveAndClick(andBtn, 1100);
-    const buxBtn = page.locator('button:has-text("Buxoro")').first();
-    if (await buxBtn.isVisible().catch(() => false)) await moveAndClick(buxBtn, 1100);
+    if (await andBtn.isVisible().catch(() => false)) await moveAndClick(andBtn, 850);
   }
 
-  // Open QR Scanner & trigger Phishing demo
+  // Show Auto-Blocked 2FA & Frozen Bonus message
+  const blocked2fa = page.locator('text=2FA Tasdiqlash Avtomatik Bloklandi').first();
+  if (await blocked2fa.isVisible().catch(() => false)) {
+    await blocked2fa.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1500);
+  }
+
+  // Scroll back up and demonstrate FAKE-000
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  await page.waitForTimeout(600);
-  const scanBtn = page.locator('button:has-text("QR-kodni skanerlash")').first();
-  if (await scanBtn.isVisible().catch(() => false)) {
-    await moveAndClick(scanBtn, 800);
-    const phishBtn = page.locator('button:has-text("Phishing sinovi")').first();
-    if (await phishBtn.isVisible().catch(() => false)) {
-      await moveAndClick(phishBtn, 2600);
-    }
-    const closeModalBtn = page.locator('div[role="dialog"] button[aria-label="Yopish"]').first();
-    if (await closeModalBtn.isVisible().catch(() => false)) {
-      await moveAndClick(closeModalBtn, 400);
-    }
+  await page.waitForTimeout(500);
+  const fakeBtn = page.locator('button:has-text("FAKE-000")').first();
+  if (await fakeBtn.isVisible().catch(() => false)) {
+    await moveAndClick(fakeBtn, 600);
+    await page.locator('text=MAHSULOT TOPILMADI').first().waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(1600);
   }
   await waitUntilElapsed((s3.start + s3.duration) * 1000, t0);
 
@@ -411,57 +422,62 @@ async function main() {
   await waitUntilElapsed((s4.start + s4.duration) * 1000, t0);
 
   // =========================================================================
-  // SCENE 5: Ishlab Chiqaruvchiga Foyda, 58mm Mini Printer & Shikoyat Xaritasi
+  // SCENE 5: Kabinet (12/47/2), KITOB Skaner Xaritasi & 58mm Mini Printer
   // =========================================================================
-  console.log('[Scene 5] B2B Kabinet, 58mm Mini Printer & Radar...');
+  console.log('[Scene 5] B2B Kabinet, KITOB Xarita & 58mm Mini Printer...');
   await page.evaluate(() => {
     window.__updateAslHud?.({
-      badge: '05 / TADBIRKORGA FOYDASI',
-      question: 'SAVOL: Zavod qimmat uskuna olishi kerakmi? Brend bundan nima yutadi?',
-      answer: 'Yo‘q! Excel/AI bilan 100 ta QR + 2FA PIN, cho‘ntak 58mm Mini Printerda chop etish va jonli hududiy kontrafakt xaritasi.',
-      chapterText: '05 / 06 • B2B Kabinet & 58mm Mini Printer',
+      badge: '05 / KABINET, XARITA & 58MM PRINTER',
+      question: 'SAVOL: Zavod qimmat uskuna olishi kerakmi? Qayerda skanerlanganini ko‘radimi?',
+      answer: '12 mahsulot, 47 tekshiruv, 2 shikoyat (DEMO). «KITOB» qatorini bosib skaner xaritasini ko‘ring yoki 58mm mini-printerda stiker chiqaring!',
+      chapterText: '05 / 06 • Kabinet, Xarita & 58mm Printer',
       showQa: true
     });
   });
 
   const prodTab = page.locator('header button:has-text("Ishlab chiqaruvchi")').first();
-  await moveAndClick(prodTab, 1000);
+  await moveAndClick(prodTab, 600);
 
   const demoCorpBtn = page.locator('button:has-text("Demo korxona sifatida kirish")').first();
+  await demoCorpBtn.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
   if (await demoCorpBtn.isVisible().catch(() => false)) {
-    await moveAndClick(demoCorpBtn, 1800);
+    await moveAndClick(demoCorpBtn, 1200);
   }
 
-  // Open QR Modal & switch to 58mm Mini Printer tab
+  // Click KITOB row to show ProductScanHistoryModal (Uzbekistan scan map)
+  const kitobRow = page.locator('tr:has-text("KITOB")').first();
+  await kitobRow.waitFor({ state: 'visible', timeout: 8000 }).catch(() => {});
+  if (await kitobRow.isVisible().catch(() => false)) {
+    await kitobRow.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(400);
+    await moveAndClick(kitobRow, 2200);
+    const closeHistoryBtn = page.locator('div[role="dialog"] button:has-text("Yopish")').first();
+    if (await closeHistoryBtn.isVisible().catch(() => false)) {
+      await moveAndClick(closeHistoryBtn, 400);
+    }
+  }
+
+  // Open QR Modal & switch to 58mm Mini Printer tab (shows product name + scan instruction)
   const firstQrBtn = page.locator('button:has-text("QR-kod")').first();
+  await firstQrBtn.waitFor({ state: 'visible', timeout: 6000 }).catch(() => {});
   if (await firstQrBtn.isVisible().catch(() => false)) {
     await firstQrBtn.scrollIntoViewIfNeeded();
     await page.waitForTimeout(400);
-    await moveAndClick(firstQrBtn, 900);
+    await moveAndClick(firstQrBtn, 700);
     const tab58 = page.locator('button:has-text("58mm Mini Printer")').first();
+    await tab58.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
     if (await tab58.isVisible().catch(() => false)) {
-      await moveAndClick(tab58, 3200);
+      await moveAndClick(tab58, 2500);
     }
     const closeQrBtn = page.locator('div[role="dialog"] button:has-text("Yopish")').first();
     if (await closeQrBtn.isVisible().catch(() => false)) {
-      await moveAndClick(closeQrBtn, 500);
-    }
-  }
-
-  // Switch to Kelib tushgan shikoyatlar tab to show Uzbekistan Hotspot Radar Map
-  const reportsTab = page.locator('button:has-text("Kelib tushgan shikoyatlar")').first();
-  if (await reportsTab.isVisible().catch(() => false)) {
-    await reportsTab.scrollIntoViewIfNeeded();
-    await moveAndClick(reportsTab, 1600);
-    const hotMap = page.locator('text=Jonli Hududiy Kontrafakt Xaritasi').first();
-    if (await hotMap.isVisible().catch(() => false)) {
-      await hotMap.scrollIntoViewIfNeeded();
+      await moveAndClick(closeQrBtn, 400);
     }
   }
   await waitUntilElapsed((s5.start + s5.duration) * 1000, t0);
 
   // =========================================================================
-  // SCENE 6: Xulosa — Nega aynan AslCheck PRO? (3 Tomonlama Foyda)
+  // SCENE 6: Keshbek Byudjeti & Yakuniy Foyda (3 Tomonlama Foyda)
   // =========================================================================
   console.log('[Scene 6] Closing Value Summary...');
   const verifyTab = page.locator('header button:has-text("Tekshirish")').first();
@@ -469,9 +485,9 @@ async function main() {
   await page.evaluate(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
     window.__updateAslHud?.({
-      badge: '06 / XULOSA',
-      question: 'ASLCHECK PRO — 25 SO‘MDAN BOSHLANUVCHI MILLIY HIMOYA',
-      answer: 'Xaridor salomatlik va 5% bonus, tadbirkor brend himoyasi, bozor esa halollikka erishadi.',
+      badge: '06 / KESHBEK & XULOSA',
+      question: 'SAVOL: 5% keshbek puli qayerdan to‘lanadi? Tizim zarar qilmaydimi?',
+      answer: 'Keshbek tizim hisobidan emas, brendning o‘z marketing byudjetidan faqat 1 marta beriladi. AslCheck PRO — milliy himoya!',
       chapterText: '06 / 06 • Tekshirdingizmi — 100% Asl!',
       showQa: true,
       showSummary: true

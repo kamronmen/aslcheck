@@ -42,33 +42,33 @@ const pcmToWavBuffer = (pcmBuffer, sampleRate = 24000, numChannels = 1, bitDepth
 const scenes = [
   {
     id: 1,
-    title: 'Nega aynan AslCheck PRO?',
-    text: "Ko'pchilik so'raydi: bu sayt o'zi nima qiladi va nega kerak? Tasavvur qiling: do'kondan dori, tog' asali yoki kitob oldingiz. U asliymi yoki podvalda qilingan soxta molmi — ko'z bilan ajratib bo'lmaydi. Oddiy QR-kod esa bir soniyada printerdan chiqarib ko'chiriladi. AslCheck PRO har bir tovarga soxtalashtirib bo'lmaydigan raqamli pasport beradi."
+    title: 'Nega AslCheck PRO?',
+    text: "Ko'pchilik so'raydi: bu sayt o'zi nima qiladi va oddiy QR-koddan farqi nima? Oddiy QR-kodni firibgar bir soniyada printerdan chiqarib, yigirmata soxta qutiga ko'chirib yopishtiradi. AslCheck PRO esa har bir tovarga besh qatlamli himoyalangan raqamli pasport beradi."
   },
   {
     id: 2,
-    title: '2FA PIN & 5% Bonus',
-    text: "Xo'sh, qallob sotilmagan asl qadoqdan QR-kodni rasmga olib, yigirmata soxta qutiga yopishtirsa-chi? Qarang! Tashqi kod faqat ochiq ma'lumotni ko'rsatadi. Xaridor «Sotib oldim» ni bossa, darhol besh foiz bonus — «ASL-BONUS-5» faollashadi va kod unga band bo'ladi. To'liq tasdiqlash uchun esa qadoq ichidagi maxfiy PIN-kod, masalan yetti-to'rt-to'qqiz-ikki kiritilishi shart. Qallob ichki kodni bila olmaydi!"
+    title: '2FA PINsiz Keshbek Yo‘q',
+    text: "Xo'sh, do'kondagi o'tkinchi odam tashqi QR-kodni skanerlab, keshbekni o'g'irlab ketsa-chi? Mumkin emas! Qarang: qadoq ichidagi maxfiy to'rt xonali PIN-kod — masalan yetti-to'rt-to'qqiz-ikki kiritilmaguncha, band qilish ham, keshbek ham qulfda turadi. Bitta partiyada mingta tovar bo'lsa ham, har bir qutining ichki PINi alohida bo'ladi va faqat bir marta ishlaydi!"
   },
   {
     id: 3,
-    title: 'Jonli Geo-Radar & Phishing',
-    text: "Agar nusxalangan kod bir vaqtda turli shaharlarda sotilsa-chi? Mana, jonli O'zbekiston Geo-Radar xaritasi! Bitta kod bir soat ichida Toshkent, Samarqand, Andijon va Buxoroda skanerlansa — tizim klon ehtimolini to'qson sakkiz foiz deb darhol ogohlantiradi. QR skaner esa soxta va begona havolalarni shu zahoti bloklaydi."
+    title: 'Geo-Radar & Avto-Blok',
+    text: "Agar qallob nusxalangan kodni bir vaqtda turli shaharlarda sotsa-chi? Mana, jonli O'zbekiston Geo-Radar xaritasi! Bitta kod bir soatda Toshkent, Samarqand va Andijonda skanerlansa — tizim to'qson sakkiz foiz klon xavfini aniqlab, ikki bosqichli tasdiqlashni va bonuslarni darhol avtomatik bloklaydi. Bazada yo'q kodlar esa shu zahoti qizil signal bilan rad etiladi."
   },
   {
     id: 4,
-    title: 'Xaridorga Nima Beradi? (AI)',
-    text: "Oddiy xaridorga bu sayt nima beradi? Eng avvalo sog'liq va ishonch! Qadoqdagi mayda E-raqamlarni tushunish shart emas: AslCheck Yordamchi tarkibni va rasm bosma sifatini tahlil qilib, o'zbek tilida jonli ovoz bilan tushuntirib beradi. Xaridor uchun hammasi yuz foiz bepul!"
+    title: 'AslCheck Yordamchi (AI)',
+    text: "Oddiy xaridorga-chi, bu sayt nima beradi? Eng avvalo salomatlik va ishonch! Qadoqdagi mayda E-raqamlar va tarkibni o'qib o'tirish shart emas: AslCheck Yordamchi suratni va tarkibni tahlil qilib, o'zbek tilida jonli ovoz bilan tushuntirib beradi. Xaridor uchun barchasi yuz foiz bepul!"
   },
   {
     id: 5,
-    title: 'Tadbirkorga Foyda & Mini Printer',
-    text: "Ishlab chiqaruvchiga-chi? Millionlik zavod uskunasi kerak emas! Kabinetga kiring: sun'iy intellekt bir gap bilan ma'lumot to'ldiradi, Excel orqali yuzlab kod yaratiladi va cho'ntakdagi ellik sakkiz millimetrli mini-printerdan chiqib, kitob yoki qutiga yopishtiriladi. Shikoyatlar radarida esa kontrafakt o'choqlari jonli xaritada ko'rinib turadi."
+    title: 'Kabinet, Xarita & 58mm Printer',
+    text: "Tadbirkorga millionlik zavod uskunasi kerakmi? Aslo yo'q! Kabinetda mahsulotlar, tekshiruvlar va shikoyatlar jonli grafikda bir xil ko'rinadi. Istalgan tovar ustiga bossangiz, u qaysi shaharlarda nechida skanerlangani xaritada chiqadi. Yorliqni esa cho'ntakdagi ellik sakkiz millimetrli mini-printerdan chiqarib, kitob yoki qutiga yopishtirasiz."
   },
   {
     id: 6,
-    title: 'Xulosa — AslCheck PRO',
-    text: "Xulosa aniq: xaridor haqiqiy sifat va besh foiz bonus oladi, tadbirkor esa atigi yigirma besh so'm evaziga brendini klonlardan himoya qiladi. AslCheck PRO — tekshirdingizmi, demak bu yuz foiz asl!"
+    title: 'Keshbek & Yakuniy Foyda',
+    text: "Savol: keshbekni o'z cho'ntagingizdan to'laysizmi? Yo'q — u ishlab chiqaruvchining marketing byudjetidan qoplanadi. Xaridor sifat va bonus oladi, tadbirkor esa atigi yigirma besh so'm evaziga brendini himoya qiladi. AslCheck PRO — tekshirdingizmi, demak bu yuz foiz asl!"
   }
 ];
 
@@ -96,11 +96,20 @@ async function generateSpeech(text, outPath) {
     }
   };
 
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  });
+  let res;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.status === 429 && attempt < 4) {
+      console.log(`  Rate limited (429), waiting 25s before retry ${attempt + 1}...`);
+      await new Promise((r) => setTimeout(r, 25000));
+      continue;
+    }
+    break;
+  }
 
   if (!res.ok) {
     const errText = await res.text();
@@ -132,13 +141,24 @@ async function run() {
 
   const timings = [];
   let cumulativeStart = 0;
-  console.log('Generating updated pitch-style Uzbek voiceover with Gemini TTS...');
+  console.log('Generating final pitch-ready Uzbek voiceover with Gemini TTS...');
 
   for (const scene of scenes) {
     const filePath = path.join(outDir, `scene_${scene.id}.wav`);
     console.log(`[Scene ${scene.id}] ${scene.title}...`);
-    const dur = await generateSpeech(scene.text, filePath);
-    console.log(`  -> Saved ${filePath} (${dur.toFixed(2)}s, starts at ${cumulativeStart.toFixed(2)}s)`);
+    let dur;
+    const isRecent = fs.existsSync(filePath) && (Date.now() - fs.statSync(filePath).mtimeMs) < 10 * 60 * 1000;
+    if (isRecent) {
+      const buf = fs.readFileSync(filePath);
+      dur = (buf.length - 44) / 48000;
+      console.log(`  -> Reusing fresh ${filePath} (${dur.toFixed(2)}s, starts at ${cumulativeStart.toFixed(2)}s)`);
+    } else {
+      dur = await generateSpeech(scene.text, filePath);
+      console.log(`  -> Saved ${filePath} (${dur.toFixed(2)}s, starts at ${cumulativeStart.toFixed(2)}s)`);
+      if (scene.id < scenes.length) {
+        await new Promise((r) => setTimeout(r, 22000));
+      }
+    }
     timings.push({
       id: scene.id,
       title: scene.title,

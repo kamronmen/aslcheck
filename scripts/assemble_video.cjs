@@ -58,7 +58,7 @@ function main() {
     '-map', '1:a:0',
     '-vf', `fps=30,scale=1920:1080:flags=lanczos,fade=t=in:st=0:d=0.45,fade=t=out:st=${fadeOutStart}:d=0.75`,
     '-c:v', 'h264_mf',
-    '-b:v', '4500k',
+    '-b:v', '2200k',
     '-pix_fmt', 'yuv420p',
     '-c:a', 'aac',
     '-b:a', '192k',

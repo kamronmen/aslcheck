@@ -627,7 +627,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
                   <div className="flex items-center justify-between mb-3.5">
                     <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-400">
                       <Film className="h-3 w-3 text-zinc-400" />
-                      <span>Video Reglament • 2:17 min</span>
+                      <span>Video Reglament • 2:15 min</span>
                     </span>
                     <span className="text-[10px] font-mono text-[#71717A]">
                       1080p HD
@@ -674,11 +674,11 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
 
                 {/* Bottom Quick Chapters */}
                 <div className="mt-4 pt-3.5 border-t border-[#1F1F23] flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-[#71717A]">
-                  <span className="text-zinc-600">Mavzular (2:17):</span>
-                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">00:23 2FA PIN & Bonus</span>
-                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">00:55 Jonli Geo-Radar</span>
-                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">01:20 AI Yordamchi</span>
-                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">01:40 58mm Printer</span>
+                  <span className="text-zinc-600">Mavzular (2:15):</span>
+                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">00:18 2FA PIN & Keshbek</span>
+                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">00:42 Geo-Radar & Avto-Blok</span>
+                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">01:08 AI Yordamchi</span>
+                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">01:29 Xarita & 58mm Printer</span>
                 </div>
               </div>
 

@@ -33,28 +33,28 @@ const CHAPTERS: Chapter[] = [
     icon: <ShieldCheck className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 23,
-    label: '2FA PIN & 5% Bonus',
+    time: 18,
+    label: '2FA PINsiz Keshbek Yo‘q',
     icon: <CheckCircle2 className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 55,
-    label: 'Jonli Geo-Radar & Phishing',
+    time: 42,
+    label: 'Geo-Radar & Avto-Blok',
     icon: <AlertTriangle className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 80,
+    time: 68,
     label: 'AslCheck Yordamchi',
     icon: <Sparkles className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 100,
-    label: '58mm Printer & B2B',
+    time: 89,
+    label: 'Xarita & 58mm Printer',
     icon: <Factory className="h-3 w-3 text-zinc-400" />,
   },
   {
-    time: 122,
-    label: 'Foyda & Xulosa',
+    time: 114,
+    label: 'Keshbek & Xulosa',
     icon: <ShieldCheck className="h-3 w-3 text-zinc-400" />,
   },
 ];
@@ -168,7 +168,7 @@ export const VideoGuideModal: React.FC<VideoGuideModalProps> = ({ isOpen, onClos
             </span>
             <span className="text-[10px] font-mono text-[#71717A]">
               {Math.floor(currentTime / 60)}:
-              {String(Math.floor(currentTime % 60)).padStart(2, '0')} / 2:17
+              {String(Math.floor(currentTime % 60)).padStart(2, '0')} / 2:15
             </span>
           </div>
 
