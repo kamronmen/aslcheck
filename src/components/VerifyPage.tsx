@@ -32,6 +32,7 @@ interface VerifyPageProps {
   onNavigateToAi?: (question?: string) => void;
   onNavigateToProducer?: () => void;
   onOpenVideoGuide?: () => void;
+  externalDemoRequest?: { code: string; nonce: number } | null;
 }
 
 function getInitialCodeFromUrl(): string {
@@ -52,6 +53,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
   onNavigateToAi,
   onNavigateToProducer,
   onOpenVideoGuide,
+  externalDemoRequest,
 }) => {
   const [inputCode, setInputCode] = useState<string>(getInitialCodeFromUrl);
   const [searchedCode, setSearchedCode] = useState('');
@@ -146,13 +148,25 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
     handleVerify(scannedCode);
   };
 
-  const handleDemoClick = (demoCode: string) => {
-    setVisionResult(null);
-    setVisionPreviewUrl(null);
-    setVisionError(null);
-    setInputCode(demoCode);
-    handleVerify(demoCode);
-  };
+  const handleDemoClick = useCallback(
+    (demoCode: string) => {
+      setVisionResult(null);
+      setVisionPreviewUrl(null);
+      setVisionError(null);
+      setInputCode(demoCode);
+      void handleVerify(demoCode);
+    },
+    [handleVerify]
+  );
+
+  // Trigger quick verification when requested from Presentation Mode bar
+  useEffect(() => {
+    if (!externalDemoRequest) return;
+    const timer = window.setTimeout(() => {
+      handleDemoClick(externalDemoRequest.code);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [externalDemoRequest, handleDemoClick]);
 
   // Hybrid Client QR + Gemini Vision Cross-Verification
   const handleVisionFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -339,9 +353,14 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
 
         {/* Sleek Integrated Demo Pills (Pure Minimalist Monochrome with Semantic Dots) */}
         <div className="mt-4 pt-3.5 border-t border-[#1F1F23] flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[11px] text-[#71717A] font-mono tracking-wide">
-            Sinov uchun kodlar:
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-mono font-semibold text-amber-400">
+              DEMO DATA
+            </span>
+            <span className="text-[11px] text-[#71717A] font-mono tracking-wide">
+              Sinov uchun kodlar:
+            </span>
+          </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"

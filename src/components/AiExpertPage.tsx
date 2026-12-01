@@ -10,6 +10,7 @@ import {
   VolumeX,
   X,
   AlertCircle,
+  ArrowLeft,
 } from 'lucide-react';
 import { AiCoreIcon, VerifiedSealIcon } from './Icons';
 import { UzbekGirihPattern } from './UzbekGirihPattern';
@@ -28,6 +29,7 @@ import {
 interface AiExpertPageProps {
   initialQuestion?: string;
   onClearInitialQuestion?: () => void;
+  onNavigateToVerify?: () => void;
 }
 
 const DEFAULT_SUGGESTIONS = [
@@ -41,6 +43,7 @@ const DEFAULT_SUGGESTIONS = [
 export const AiExpertPage: React.FC<AiExpertPageProps> = ({
   initialQuestion,
   onClearInitialQuestion,
+  onNavigateToVerify,
 }) => {
   const [messages, setMessages] = useState<ChatMessage[]>(() => {
     return [
@@ -425,6 +428,17 @@ Savolingizni yozing, mikrofonga gapiring yoki quyidagi tayyor so‘rovlardan bir
         </div>
 
         <div className="flex items-center space-x-2 self-end sm:self-auto">
+          {onNavigateToVerify && (
+            <button
+              type="button"
+              onClick={onNavigateToVerify}
+              title="Asosiy tekshiruv sahifasiga qaytish"
+              className="flex items-center space-x-1 rounded-lg border border-[#1F1F23] bg-[#0A0A0C] px-2.5 py-1.5 text-xs text-zinc-300 hover:text-white hover:border-[#27272A] transition-colors min-h-[34px]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span className="hidden sm:inline">Tekshiruv</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={handleToggleAutoSpeak}

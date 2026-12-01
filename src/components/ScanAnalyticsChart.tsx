@@ -4,6 +4,7 @@ import type { ScanTrendPoint } from '../types';
 
 interface ScanAnalyticsChartProps {
   data: ScanTrendPoint[];
+  isDemoData?: boolean;
 }
 
 interface Point2D {
@@ -57,7 +58,10 @@ function buildMonotoneSplinePath(points: Point2D[], topY: number, bottomY: numbe
   return path;
 }
 
-export const ScanAnalyticsChart: React.FC<ScanAnalyticsChartProps> = ({ data }) => {
+export const ScanAnalyticsChart: React.FC<ScanAnalyticsChartProps> = ({
+  data,
+  isDemoData = false,
+}) => {
   const uid = useId().replace(/:/g, '');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -147,16 +151,21 @@ export const ScanAnalyticsChart: React.FC<ScanAnalyticsChartProps> = ({ data }) 
           <h2 className="text-xs font-semibold tracking-tight text-white">
             7-Kunlik Skanerlash Faolligi
           </h2>
+          {isDemoData && (
+            <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-mono font-semibold text-amber-400">
+              DEMO DATA
+            </span>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-[#71717A]">
           <span className="flex items-center space-x-1.5">
             <span className="h-2 w-2 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
-            <span>Tekshiruv</span>
+            <span>Tekshiruv: {totalScans}</span>
           </span>
           <span className="flex items-center space-x-1.5">
             <span className="h-2 w-2 rounded-full bg-[#EF4444]" />
-            <span>Shikoyat</span>
+            <span>Shikoyat: {totalReports}</span>
           </span>
           <span className="rounded-md border border-[#1F1F23] bg-black px-2 py-0.5 text-zinc-300 tabular-nums">
             Jami: {totalActivity}

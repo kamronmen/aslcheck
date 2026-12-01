@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   Package,
   Plus,
@@ -17,6 +17,7 @@ import {
   Smartphone,
   Copy,
   Printer,
+  ArrowLeft,
 } from 'lucide-react';
 import type {
   Manufacturer,
@@ -50,7 +51,11 @@ import {
   ShieldRadarIcon,
 } from './Icons';
 
-export const ProducerPage: React.FC = () => {
+interface ProducerPageProps {
+  onNavigateToVerify?: () => void;
+}
+
+export const ProducerPage: React.FC<ProducerPageProps> = ({ onNavigateToVerify }) => {
   // Multi-Tenant Session State
   const [isCheckingSession, setIsCheckingSession] = useState(true);
   const [currentManufacturer, setCurrentManufacturer] = useState<Manufacturer | null>(null);
@@ -176,6 +181,55 @@ export const ProducerPage: React.FC = () => {
   const suspiciousCount = products.filter(
     (p) => p.is_flagged || (p.scan_count || 0) > (p.max_safe_scans || 3)
   ).length;
+
+  // Keep 7-day chart totals consistent with registered product KPIs & reports
+  const displayScanTrend = useMemo(() => {
+    if (scanTrend.length === 0) return scanTrend;
+    const rawScans = scanTrend.reduce((acc, p) => acc + p.scans, 0);
+    const rawReports = scanTrend.reduce((acc, p) => acc + p.reports, 0);
+    const targetScans = totalScans;
+    const targetReports = reports.length;
+
+    let adjustedScans: number[];
+    if (rawScans === targetScans) {
+      adjustedScans = scanTrend.map((p) => p.scans);
+    } else if (rawScans === 0) {
+      adjustedScans = scanTrend.map((_, i) => (i === scanTrend.length - 1 ? targetScans : 0));
+    } else {
+      adjustedScans = scanTrend.map((p) => Math.floor((p.scans / rawScans) * targetScans));
+      let diff = targetScans - adjustedScans.reduce((a, b) => a + b, 0);
+      const indicesByWeight = scanTrend
+        .map((p, idx) => ({ idx, w: p.scans }))
+        .sort((a, b) => b.w - a.w)
+        .map((x) => x.idx);
+      let ptr = 0;
+      while (diff > 0 && ptr < indicesByWeight.length * 10) {
+        adjustedScans[indicesByWeight[ptr % indicesByWeight.length]] += 1;
+        diff -= 1;
+        ptr += 1;
+      }
+    }
+
+    let adjustedReports: number[];
+    if (rawReports === targetReports) {
+      adjustedReports = scanTrend.map((p) => p.reports);
+    } else if (rawReports === 0) {
+      adjustedReports = scanTrend.map((_, i) => (i === scanTrend.length - 1 ? targetReports : 0));
+    } else {
+      adjustedReports = scanTrend.map((p) => Math.floor((p.reports / rawReports) * targetReports));
+      let diffR = targetReports - adjustedReports.reduce((a, b) => a + b, 0);
+      for (let i = scanTrend.length - 1; i >= 0 && diffR > 0; i--) {
+        adjustedReports[i] += 1;
+        diffR -= 1;
+      }
+    }
+
+    return scanTrend.map((pt, i) => ({
+      ...pt,
+      scans: adjustedScans[i],
+      reports: adjustedReports[i],
+    }));
+  }, [scanTrend, totalScans, reports.length]);
 
   // Run Tenant-Isolated AI Risk Report
   const handleRunProducerAiReport = async () => {
@@ -318,8 +372,8 @@ export const ProducerPage: React.FC = () => {
               </span>
             )}
             {isDemoMode && (
-              <span className="rounded-md border border-[#1F1F23] bg-[#0A0A0C] px-2 py-0.5 text-[10px] font-mono text-[#71717A]">
-                DEMO REJIM
+              <span className="rounded-md border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono font-semibold text-amber-400">
+                DEMO DATA
               </span>
             )}
           </div>
@@ -336,6 +390,16 @@ export const ProducerPage: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {onNavigateToVerify && (
+            <button
+              type="button"
+              onClick={onNavigateToVerify}
+              className="flex items-center space-x-1.5 rounded-xl border border-[#1F1F23] bg-[#0A0A0C] px-3.5 py-2.5 text-xs font-medium text-zinc-300 hover:text-white hover:border-[#27272A] transition-colors min-h-[40px]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Tekshiruvga qaytish</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -419,7 +483,7 @@ export const ProducerPage: React.FC = () => {
 
       {/* 7-Day Smooth SVG Area Spline Chart */}
       <div className="mt-5">
-        <ScanAnalyticsChart data={scanTrend} />
+        <ScanAnalyticsChart data={displayScanTrend} isDemoData={isDemoMode} />
       </div>
 
       {/* Collapsible Fast Add Panel (AI Smart Fill, Batch, & Excel/CSV Import) */}

@@ -1,5 +1,14 @@
 import React from 'react';
-import { CheckCircle2, Factory, Presentation, ArrowUpRight, Film } from 'lucide-react';
+import {
+  CheckCircle2,
+  Factory,
+  Presentation,
+  ArrowUpRight,
+  Film,
+  MonitorPlay,
+  RotateCcw,
+  X,
+} from 'lucide-react';
 import { AslBrandMark, AiCoreIcon } from './Icons';
 
 export const PRESENTATION_URL = 'https://docs.google.com/presentation/d/1afjfMClE3crOAISua7GDp9_lCjnUrnmipyauGWdw0eE/edit?usp=drivesdk';
@@ -10,12 +19,20 @@ interface NavbarProps {
   activeTab: NavTab;
   setActiveTab: (tab: NavTab) => void;
   onOpenVideoGuide?: () => void;
+  isPresentationMode?: boolean;
+  onTogglePresentationMode?: () => void;
+  onQuickVerifyDemo?: (code: string) => void;
+  onResetDemo?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
   onOpenVideoGuide,
+  isPresentationMode = false,
+  onTogglePresentationMode,
+  onQuickVerifyDemo,
+  onResetDemo,
 }) => {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#18181B] bg-black/85 backdrop-blur-xl">
@@ -109,6 +126,23 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           )}
 
+          {/* Presentation Mode Toggle Button */}
+          {onTogglePresentationMode && (
+            <button
+              type="button"
+              onClick={onTogglePresentationMode}
+              title="Hakamlar uchun tezkor Taqdimot rejimini yoqish/yopish"
+              className={`hidden sm:inline-flex items-center space-x-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition-colors ${
+                isPresentationMode
+                  ? 'border-[#10B981]/50 bg-[#10B981]/15 text-[#10B981]'
+                  : 'border-[#1F1F23] bg-[#0A0A0C] text-[#71717A] hover:border-[#27272A] hover:text-white'
+              }`}
+            >
+              <MonitorPlay className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Sahna</span>
+            </button>
+          )}
+
           {/* Presentation Link (Desktop) */}
           <a
             href={PRESENTATION_URL}
@@ -132,6 +166,94 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Presentation Quick-Jump Bar (Visible when Sahna / Presentation Mode is active) */}
+      {isPresentationMode && (
+        <div className="border-t border-[#18181B] bg-[#050507] px-3 py-2">
+          <div className="mx-auto max-w-6xl flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center space-x-1 rounded bg-[#10B981]/15 border border-[#10B981]/30 px-2 py-0.5 text-[10px] font-semibold text-[#10B981]">
+                <MonitorPlay className="h-3 w-3" />
+                <span>TAQDIMOT REJIMI • DEMO</span>
+              </span>
+
+              {onQuickVerifyDemo && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => onQuickVerifyDemo('ASL-2026-001')}
+                    className="rounded border border-[#1F1F23] bg-black px-2 py-0.5 text-zinc-300 hover:border-[#10B981]/50 hover:text-white transition-colors"
+                  >
+                    1. Asl (001)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onQuickVerifyDemo('ASL-2026-999')}
+                    className="rounded border border-[#1F1F23] bg-black px-2 py-0.5 text-zinc-300 hover:border-[#F59E0B]/50 hover:text-white transition-colors"
+                  >
+                    2. Shubhali (999)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onQuickVerifyDemo('FAKE-000')}
+                    className="rounded border border-[#1F1F23] bg-black px-2 py-0.5 text-zinc-300 hover:border-[#EF4444]/50 hover:text-white transition-colors"
+                  >
+                    3. Soxta (FAKE)
+                  </button>
+                </>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('ai')}
+                className="rounded border border-[#1F1F23] bg-black px-2 py-0.5 text-zinc-300 hover:border-indigo-400/50 hover:text-white transition-colors"
+              >
+                4. AI Yordamchi
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('producer')}
+                className="rounded border border-[#1F1F23] bg-black px-2 py-0.5 text-zinc-300 hover:border-white/40 hover:text-white transition-colors"
+              >
+                5. B2B Kabinet
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              {activeTab !== 'verify' && (
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('verify')}
+                  className="rounded border border-white/25 bg-white/10 px-2 py-0.5 text-white hover:bg-white/20 transition-colors"
+                >
+                  Tekshiruvga qaytish
+                </button>
+              )}
+              {onResetDemo && (
+                <button
+                  type="button"
+                  onClick={onResetDemo}
+                  title="Demo holatini asl ko‘rinishga tiklash"
+                  className="inline-flex items-center space-x-1 rounded border border-[#1F1F23] bg-black px-2 py-0.5 text-[#71717A] hover:text-white transition-colors"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Tiklash</span>
+                </button>
+              )}
+              {onTogglePresentationMode && (
+                <button
+                  type="button"
+                  onClick={onTogglePresentationMode}
+                  aria-label="Taqdimot rejimini yopish"
+                  className="rounded p-1 text-[#71717A] hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

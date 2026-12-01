@@ -262,6 +262,10 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
               <li>Sotuvchi va savdo nuqtasi haqida tegishli nazorat organlariga xabar bering.</li>
             </ul>
           </div>
+
+          <div className="rounded-xl border border-[#18181B] bg-black/70 px-3.5 py-2.5 text-[11px] text-[#71717A] leading-relaxed">
+            <span className="font-semibold text-zinc-400">Tekshiruv doirasi:</span> AslCheck tizimi faqat rasmiy bazada ro‘yxatga olingan raqamli ma’lumotlarni tekshiradi.
+          </div>
         </div>
       </div>
     );
@@ -349,9 +353,14 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
             <AlertTriangle className="h-4 w-4 text-[#F59E0B] shrink-0 mt-0.5" strokeWidth={2} />
             <div className="flex-1 min-w-0 w-full space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold tracking-tight text-[#F59E0B]">
-                  GEO-RADAR & IMPOSSIBLE TRAVEL (ANOMALIYA)
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-semibold tracking-tight text-[#F59E0B]">
+                    GEO-RADAR & IMPOSSIBLE TRAVEL (ANOMALIYA)
+                  </span>
+                  <span className="rounded border border-[#F59E0B]/30 bg-black px-1.5 py-0.5 text-[9px] font-mono text-[#F59E0B]">
+                    DEMO DATA • Simulyatsiya
+                  </span>
+                </div>
                 <span className="rounded-md bg-[#F59E0B]/10 border border-[#F59E0B]/30 px-2 py-0.5 text-[10px] font-mono text-[#F59E0B]">
                   Xavf: 98%
                 </span>
@@ -436,19 +445,25 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
               </button>
             </div>
 
-            {/* Instant Real Cashback Payout Card */}
+            {/* Instant Cashback Demo Card */}
             <div className="rounded-xl border border-dashed border-[#10B981]/40 bg-black/60 p-3.5 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center space-x-2 text-xs text-white font-semibold">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#10B981]/20 text-[#10B981] text-[11px]">
                     UZS
                   </span>
                   <span>Kafolatlangan Naqd Keshbek:</span>
+                  <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-mono text-amber-400">
+                    DEMO DATA
+                  </span>
                 </div>
                 <span className="font-mono text-sm font-bold text-[#10B981]">
                   +2 500 so‘m
                 </span>
               </div>
+              <p className="text-[10px] text-[#71717A]">
+                Namoyish rejimi (Simulyatsiya): Real Payme/Click to‘lov shlyuzi hozircha ulanmagan.
+              </p>
 
               {payoutSuccess ? (
                 <div className="rounded-lg border border-[#10B981]/30 bg-[#10B981]/15 p-2.5 text-xs text-[#10B981] flex items-center space-x-2">
@@ -723,6 +738,30 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
               <div className="sm:text-right">
                 <span className="text-[11px] text-[#71717A]">Kategoriya</span>
                 <div className="text-xs text-[#A1A1AA]">{product.category}</div>
+              </div>
+            </div>
+
+            {/* Registration & Verification Statuses */}
+            <div className="py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <span className="text-[11px] text-[#71717A]">Ro‘yxatdan o‘tish holati</span>
+                <div className="text-xs font-medium text-white mt-0.5">
+                  Reyestrda ro‘yxatga olingan
+                </div>
+              </div>
+              <div>
+                <span className="text-[11px] text-[#71717A]">Tekshiruv holati</span>
+                <div
+                  className={`text-xs font-semibold mt-0.5 ${
+                    isAuthentic ? 'text-[#10B981]' : 'text-[#F59E0B]'
+                  }`}
+                >
+                  {isAuthentic
+                    ? isClaimed
+                      ? 'Haqiqiy (Xaridorga band qilingan)'
+                      : '100% Haqiqiy (Xavfsiz)'
+                    : 'Shubhali (Limitdan oshgan / Klon xavfi)'}
+                </div>
               </div>
             </div>
 
@@ -1026,9 +1065,9 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
               </div>
 
               <div className="mt-3.5 pt-3 border-t border-[#18181B] flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs gap-1">
-                <span className="text-[#71717A]">Davlat litsenziyasi:</span>
+                <span className="text-[#71717A]">Sertifikat / Davlat litsenziyasi:</span>
                 <span className="font-mono text-white bg-black px-2.5 py-0.5 rounded-md border border-[#1F1F23] break-all self-start sm:self-auto">
-                  {manufacturer.license_number}
+                  {manufacturer.license_number || 'Maʼlumot kiritilmagan'}
                 </span>
               </div>
             </div>
@@ -1186,6 +1225,12 @@ export const VerificationCard: React.FC<VerificationCardProps> = ({
               </span>
             </div>
           )}
+        </div>
+
+        {/* Mandatory Verification Scope Disclaimer */}
+        <div className="rounded-xl border border-[#18181B] bg-black/70 px-4 py-3 text-[11px] text-[#71717A] leading-relaxed">
+          <span className="font-semibold text-zinc-300">Tekshiruv doirasi (Muhim eslatma):</span>{' '}
+          Ushbu tizim AslCheck reyestrida ro‘yxatga olingan raqamli mahsulot pasporti va skaner statistikasini tekshiradi. Tizim mahsulot qadog‘ining fizik ichki tarkibi yoki sifatiga mustaqil laboratoriya kafolatini bermaydi.
         </div>
       </div>
     </div>

@@ -315,6 +315,9 @@ export const ProductScanHistoryModal: React.FC<ProductScanHistoryModalProps> = (
                 <span className="text-xs font-mono font-semibold text-white uppercase tracking-wider">
                   O‘zbekiston Bo‘yicha Skanerlar Radari
                 </span>
+                <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-mono font-semibold text-amber-400">
+                  DEMO DATA
+                </span>
               </div>
               <span className="text-[11px] font-mono text-[#71717A]">
                 {scanHistory.length} ta tekshiruv nuqtasi qayd etilgan

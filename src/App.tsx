@@ -5,6 +5,7 @@ import { VerifyPage } from './components/VerifyPage';
 import { VideoGuideModal } from './components/VideoGuideModal';
 import { AslBrandMark } from './components/Icons';
 import { supabase, isSupabaseConfigured } from './lib/supabase';
+import { resetDemoShowcase } from './lib/api';
 
 const AiExpertPage = lazy(() =>
   import('./components/AiExpertPage').then((m) => ({ default: m.AiExpertPage }))
@@ -43,6 +44,8 @@ export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>(getInitialTabFromUrl);
   const [initialAiQuestion, setInitialAiQuestion] = useState<string>('');
   const [isVideoGuideOpen, setIsVideoGuideOpen] = useState(false);
+  const [isPresentationMode, setIsPresentationMode] = useState(false);
+  const [quickDemoRequest, setQuickDemoRequest] = useState<{ code: string; nonce: number } | null>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -73,12 +76,27 @@ export function App() {
     setActiveTab('ai');
   };
 
+  const handleQuickVerifyDemo = (code: string) => {
+    setActiveTab('verify');
+    setQuickDemoRequest({ code, nonce: Date.now() });
+  };
+
+  const handleResetDemo = () => {
+    resetDemoShowcase();
+    setActiveTab('verify');
+    setQuickDemoRequest({ code: 'ASL-2026-001', nonce: Date.now() });
+  };
+
   return (
     <div className="min-h-screen bg-black text-[#FAFAFA] flex flex-col font-sans selection:bg-[#333333] selection:text-white">
       <Navbar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onOpenVideoGuide={() => setIsVideoGuideOpen(true)}
+        isPresentationMode={isPresentationMode}
+        onTogglePresentationMode={() => setIsPresentationMode((v) => !v)}
+        onQuickVerifyDemo={handleQuickVerifyDemo}
+        onResetDemo={handleResetDemo}
       />
 
       <main className="flex-1">
@@ -87,6 +105,7 @@ export function App() {
             onNavigateToAi={handleNavigateToAi}
             onNavigateToProducer={() => setActiveTab('producer')}
             onOpenVideoGuide={() => setIsVideoGuideOpen(true)}
+            externalDemoRequest={quickDemoRequest}
           />
         )}
 
@@ -95,10 +114,13 @@ export function App() {
             <AiExpertPage
               initialQuestion={initialAiQuestion}
               onClearInitialQuestion={() => setInitialAiQuestion('')}
+              onNavigateToVerify={() => setActiveTab('verify')}
             />
           )}
 
-          {activeTab === 'producer' && <ProducerPage />}
+          {activeTab === 'producer' && (
+            <ProducerPage onNavigateToVerify={() => setActiveTab('verify')} />
+          )}
         </Suspense>
       </main>
 
