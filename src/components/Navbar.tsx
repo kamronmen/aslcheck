@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { AslBrandMark, AiCoreIcon } from './Icons';
 
-export const PRESENTATION_URL = 'https://docs.google.com/presentation/d/1afjfMClE3crOAISua7GDp9_lCjnUrnmipyauGWdw0eE/edit?usp=drivesdk';
+export const PRESENTATION_URL = 'https://docs.google.com/presentation/d/18xBG6tYHG3-eydGS5Kqy2b2eOGlaXC0n8-mv2_1sPAE/edit';
 
 export type NavTab = 'verify' | 'ai' | 'producer';
 
