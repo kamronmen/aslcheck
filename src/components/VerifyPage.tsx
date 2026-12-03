@@ -261,23 +261,36 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
       />
       <div id="vision-qr-decoder-temp" className="hidden" />
 
-      {/* Hero / Header: Pure Two-tone Minimalist Typography */}
+      {/* Hero / Header: Pure Editorial Obsidian Typography */}
       <div className="text-center mb-8 sm:mb-12">
-        <div className="inline-flex items-center space-x-2 rounded-full border border-[#1F1F23] border-t-white/[0.12] bg-[#0A0A0C] px-3.5 py-1.5 text-[11px] font-mono text-[#A1A1AA] mb-5 shadow-[0_8px_24px_rgba(0,0,0,0.8)]">
+        <div className="inline-flex items-center space-x-2 rounded-full border border-[#27272A] border-t-white/20 bg-[#0A0A0C]/85 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-mono text-zinc-300 mb-5 shadow-[0_8px_30px_rgba(0,0,0,0.85),0_0_24px_rgba(16,185,129,0.08)]">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
           <AslBrandMark className="h-3.5 w-3.5 text-white" strokeWidth={1.6} />
           <span>Milliy Raqamli Reyestr • 5-Qatlamli Himoya</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl md:text-[52px] font-semibold tracking-[-0.03em] text-white leading-[1.08]">
-          <span>Mahsulot haqiqiyligini</span> <span className="text-[#71717A]">tekshiring.</span>
+        <h1 className="text-3xl sm:text-5xl md:text-[54px] font-semibold tracking-[-0.035em] text-white leading-[1.06]">
+          <span>Mahsulot haqiqiyligini</span>{' '}
+          <span className="bg-gradient-to-b from-zinc-200 via-zinc-400 to-zinc-600 bg-clip-text text-transparent">
+            tekshiring.
+          </span>
         </h1>
-        <p className="mt-4 text-xs sm:text-sm text-[#71717A] max-w-lg mx-auto leading-relaxed">
+        <p className="mt-4 text-xs sm:text-sm text-[#A1A1AA] max-w-lg mx-auto leading-relaxed">
           Qadoqdagi unikal seriya kodini kiriting, QR-kodni skanerlang yoki qadoq fotosuratini{' '}
-          <span className="text-zinc-300 font-medium">AslCheck Yordamchi</span>ga taqdim eting.
+          <span className="text-white font-medium">AslCheck Yordamchi</span>ga taqdim eting.
         </p>
       </div>
 
-      {/* Main Verification Input Box: Pure #0A0A0C with 1px #1F1F23 & subtle specular rim */}
-      <div className="mx-auto max-w-2xl rounded-2xl border border-[#1F1F23] border-t-white/[0.1] bg-[#0A0A0C] p-5 sm:p-7 shadow-[0_28px_70px_rgba(0,0,0,0.92)]">
+      {/* Main Verification Input Box: Translucent Obsidian Glass with Subtle Registon Rim */}
+      <div className="relative mx-auto max-w-2xl">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-px rounded-2xl opacity-75 blur-[1px]"
+          style={{
+            background:
+              'linear-gradient(135deg, rgba(52,211,153,0.22) 0%, rgba(255,255,255,0.12) 45%, rgba(56,189,248,0.18) 100%)',
+          }}
+        />
+        <div className="relative rounded-2xl border border-[#222228] border-t-white/15 bg-[#0A0A0C]/85 backdrop-blur-xl p-5 sm:p-7 shadow-[0_28px_80px_rgba(0,0,0,0.92)]">
         <form onSubmit={handleFormSubmit} className="space-y-3.5">
           <div className="flex flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1 group">
@@ -392,6 +405,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
               <span className="text-[10px] text-[#71717A] font-sans">(Topilmadi)</span>
             </button>
           </div>
+        </div>
         </div>
       </div>
 
@@ -622,7 +636,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
               {/* CARD 1: HERO VIDEO GUIDE (md:col-span-7) */}
-              <div className="md:col-span-7 rounded-2xl border border-[#1F1F23] border-t-white/[0.08] bg-[#0A0A0C] p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_40px_rgba(0,0,0,0.7)] hover:border-[#2E2E36] transition-colors">
+              <div className="md:col-span-7 rounded-2xl border border-[#1F1F23] border-t-white/[0.11] bg-[#0A0A0C]/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(0,0,0,0.78)] hover:border-emerald-400/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(16,185,129,0.06)] transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
                     <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-400">
@@ -683,7 +697,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
               </div>
 
               {/* CARD 2: ASLCHECK YORDAMCHI (md:col-span-5) */}
-              <div className="md:col-span-5 rounded-2xl border border-[#1F1F23] border-t-white/[0.08] bg-[#0A0A0C] p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_40px_rgba(0,0,0,0.7)] hover:border-[#2E2E36] transition-colors">
+              <div className="md:col-span-5 rounded-2xl border border-[#1F1F23] border-t-white/[0.11] bg-[#0A0A0C]/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(0,0,0,0.78)] hover:border-indigo-400/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(99,102,241,0.08)] transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
                     <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-300">
@@ -747,7 +761,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
               </div>
 
               {/* CARD 3: ANTI-KLON, 2FA SKRETCH-PIN VA IMPOSSIBLE TRAVEL (md:col-span-6) */}
-              <div className="md:col-span-6 rounded-2xl border border-[#1F1F23] border-t-white/[0.08] bg-[#0A0A0C] p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_40px_rgba(0,0,0,0.7)] hover:border-[#2E2E36] transition-colors">
+              <div className="md:col-span-6 rounded-2xl border border-[#1F1F23] border-t-white/[0.11] bg-[#0A0A0C]/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(0,0,0,0.78)] hover:border-amber-400/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(245,158,11,0.05)] transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
                     <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-300">
@@ -782,7 +796,7 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
               </div>
 
               {/* CARD 4: ISHLAB CHIQARUVCHI B2B KABINETI (md:col-span-6) */}
-              <div className="md:col-span-6 rounded-2xl border border-[#1F1F23] border-t-white/[0.08] bg-[#0A0A0C] p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_40px_rgba(0,0,0,0.7)] hover:border-[#2E2E36] transition-colors">
+              <div className="md:col-span-6 rounded-2xl border border-[#1F1F23] border-t-white/[0.11] bg-[#0A0A0C]/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(0,0,0,0.78)] hover:border-sky-400/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(56,189,248,0.06)] transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
                     <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-300">

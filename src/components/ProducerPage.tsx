@@ -44,6 +44,7 @@ import { ProductScanHistoryModal } from './ProductScanHistoryModal';
 import { AudioPlayerButton } from './AudioPlayerButton';
 import { ScanAnalyticsChart } from './ScanAnalyticsChart';
 import { UzbekistanGeoRadar } from './UzbekistanGeoRadar';
+import { UzbekGirihPattern } from './UzbekGirihPattern';
 import {
   AiCoreIcon,
   VerifiedSealIcon,
@@ -357,7 +358,9 @@ export const ProducerPage: React.FC<ProducerPageProps> = ({ onNavigateToVerify }
   });
 
   return (
-    <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
+    <div className="relative overflow-hidden bg-black">
+      <UzbekGirihPattern variant="ambient" />
+      <div className="relative mx-auto max-w-6xl px-3 py-6 sm:px-6 sm:py-10">
       {/* Multi-Tenant Producer Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[#18181B]">
         <div>
@@ -1071,6 +1074,7 @@ export const ProducerPage: React.FC<ProducerPageProps> = ({ onNavigateToVerify }
           setBatchCreatedProducts([]);
         }}
       />
+      </div>
     </div>
   );
 };

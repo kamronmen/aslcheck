@@ -57,6 +57,41 @@
   }
 }
 
+@keyframes girihDomeBreathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+@keyframes girihOrbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0);
+  }
+}
+
+.animate-girih-dome {
+  animation: girihDomeBreathe 14s ease-in-out infinite;
+}
+
+.animate-girih-orb {
+  animation: girihOrbDrift 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-girih-dome,
+  .animate-girih-orb {
+    animation: none !important;
+  }
+}
+
 /* Printing styles for QR label cards (Single, 58mm Thermal Sticker & Batch A4) */
 @media print {
   html, body {
