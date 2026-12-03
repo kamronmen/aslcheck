@@ -261,22 +261,22 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
       />
       <div id="vision-qr-decoder-temp" className="hidden" />
 
-      {/* Hero / Header: Pure Editorial Obsidian Typography */}
+      {/* Hero / Header: High-Clarity Editorial Obsidian Typography */}
       <div className="text-center mb-8 sm:mb-12">
-        <div className="inline-flex items-center space-x-2 rounded-full border border-[#27272A] border-t-white/20 bg-[#0A0A0C]/85 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-mono text-zinc-300 mb-5 shadow-[0_8px_30px_rgba(0,0,0,0.85),0_0_24px_rgba(16,185,129,0.08)]">
+        <div className="inline-flex items-center space-x-2 rounded-full border border-[#27272A] border-t-white/20 bg-[#0A0A0C]/85 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-zinc-200 mb-5 shadow-[0_8px_30px_rgba(0,0,0,0.85),0_0_24px_rgba(16,185,129,0.08)]">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
           <AslBrandMark className="h-3.5 w-3.5 text-white" strokeWidth={1.6} />
           <span>Milliy Raqamli Reyestr • 5-Qatlamli Himoya</span>
         </div>
-        <h1 className="text-3xl sm:text-5xl md:text-[54px] font-semibold tracking-[-0.035em] text-white leading-[1.06]">
+        <h1 className="font-display text-3xl sm:text-5xl md:text-[54px] font-bold tracking-[-0.025em] text-white leading-[1.08]">
           <span>Mahsulot haqiqiyligini</span>{' '}
-          <span className="bg-gradient-to-b from-zinc-200 via-zinc-400 to-zinc-600 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-b from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
             tekshiring.
           </span>
         </h1>
-        <p className="mt-4 text-xs sm:text-sm text-[#A1A1AA] max-w-lg mx-auto leading-relaxed">
+        <p className="mt-4 text-sm sm:text-base text-zinc-300/90 max-w-xl mx-auto leading-relaxed">
           Qadoqdagi unikal seriya kodini kiriting, QR-kodni skanerlang yoki qadoq fotosuratini{' '}
-          <span className="text-white font-medium">AslCheck Yordamchi</span>ga taqdim eting.
+          <span className="text-white font-semibold">AslCheck Yordamchi</span>ga taqdim eting.
         </p>
       </div>
 
@@ -364,13 +364,13 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
           </div>
         </form>
 
-        {/* Sleek Integrated Demo Pills (Pure Minimalist Monochrome with Semantic Dots) */}
+        {/* Sleek Integrated Demo Pills */}
         <div className="mt-4 pt-3.5 border-t border-[#1F1F23] flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-mono font-semibold text-amber-400">
+          <div className="flex items-center gap-2">
+            <span className="rounded border border-amber-500/35 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-amber-300">
               DEMO DATA
             </span>
-            <span className="text-[11px] text-[#71717A] font-mono tracking-wide">
+            <span className="text-xs font-medium text-zinc-300">
               Sinov uchun kodlar:
             </span>
           </div>
@@ -378,31 +378,31 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
             <button
               type="button"
               onClick={() => handleDemoClick('ASL-2026-001')}
-              className="inline-flex items-center space-x-1.5 rounded-lg border border-[#1F1F23] bg-black/60 px-2.5 py-1 text-[11px] font-mono text-zinc-400 hover:border-[#27272A] hover:text-white transition-colors"
+              className="inline-flex items-center space-x-1.5 rounded-lg border border-[#27272A] bg-black/70 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:border-emerald-500/40 hover:text-white transition-colors"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
               <span>ASL-2026-001</span>
-              <span className="text-[10px] text-[#71717A] font-sans">(Asl)</span>
+              <span className="text-[11px] text-zinc-400 font-sans font-medium">(Asl)</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleDemoClick('ASL-2026-999')}
-              className="inline-flex items-center space-x-1.5 rounded-lg border border-[#1F1F23] bg-black/60 px-2.5 py-1 text-[11px] font-mono text-zinc-400 hover:border-[#27272A] hover:text-white transition-colors"
+              className="inline-flex items-center space-x-1.5 rounded-lg border border-[#27272A] bg-black/70 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:border-amber-500/40 hover:text-white transition-colors"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
               <span>ASL-2026-999</span>
-              <span className="text-[10px] text-[#71717A] font-sans">(Shubhali)</span>
+              <span className="text-[11px] text-zinc-400 font-sans font-medium">(Shubhali)</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleDemoClick('FAKE-000')}
-              className="inline-flex items-center space-x-1.5 rounded-lg border border-[#1F1F23] bg-black/60 px-2.5 py-1 text-[11px] font-mono text-zinc-400 hover:border-[#27272A] hover:text-white transition-colors"
+              className="inline-flex items-center space-x-1.5 rounded-lg border border-[#27272A] bg-black/70 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:border-red-500/40 hover:text-white transition-colors"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#EF4444]" />
               <span>FAKE-000</span>
-              <span className="text-[10px] text-[#71717A] font-sans">(Topilmadi)</span>
+              <span className="text-[11px] text-zinc-400 font-sans font-medium">(Topilmadi)</span>
             </button>
           </div>
         </div>
@@ -620,16 +620,16 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
         {/* AslCheck Master Bento Architecture: Awwwards / Jimo Pure Black (#0A0A0C, #1F1F23) */}
         {!isLoading && !verificationResult && !visionResult && !isVisionLoading && !visionError && (
           <div className="mt-10 mx-auto max-w-4xl space-y-4">
-            {/* Section Header: Two-tone Minimalist Typography */}
+            {/* Section Header: Clear High-Contrast Typography */}
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center space-x-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-zinc-500" />
-                <h2 className="text-xs font-mono font-medium tracking-wider uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <h2 className="text-xs sm:text-sm font-semibold tracking-wide uppercase">
                   <span className="text-white">Tizim reglamenti</span>{' '}
-                  <span className="text-[#71717A]">& 5-qatlamli himoya</span>
+                  <span className="text-zinc-400 font-medium">&amp; 5-qatlamli himoya</span>
                 </h2>
               </div>
-              <span className="text-[11px] font-mono text-[#71717A] hidden sm:inline-block">
+              <span className="text-xs font-medium text-zinc-400 hidden sm:inline-block">
                 Standart v2.5 • Kriptografik Reyestr
               </span>
             </div>
@@ -639,20 +639,20 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
               <div className="md:col-span-7 rounded-2xl border border-[#1F1F23] border-t-white/[0.11] bg-[#0A0A0C]/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(0,0,0,0.78)] hover:border-emerald-400/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(16,185,129,0.06)] transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-400">
-                      <Film className="h-3 w-3 text-zinc-400" />
+                    <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#27272A] bg-black/70 px-2.5 py-1 text-xs font-medium text-zinc-300">
+                      <Film className="h-3.5 w-3.5 text-emerald-400" />
                       <span>Video Reglament • 2:15 min</span>
                     </span>
-                    <span className="text-[10px] font-mono text-[#71717A]">
+                    <span className="text-xs font-mono text-zinc-400">
                       1080p HD
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-semibold tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold tracking-tight">
                     <span className="text-white">Tizimning ishlash reglamenti</span>{' '}
-                    <span className="text-[#71717A]">• rasmiy yo‘riqnoma</span>
+                    <span className="text-zinc-400 font-semibold">• rasmiy yo‘riqnoma</span>
                   </h3>
-                  <p className="mt-1.5 text-xs text-[#71717A] leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-zinc-300/90 leading-relaxed">
                     QR-kod verifikatsiyasi, 2FA Skretch-PIN himoyasi, AI tahlil va anti-kontrafakt protokoli bo‘yicha rasmiy video qo‘llanma.
                   </p>
                 </div>
@@ -677,22 +677,30 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
                   </div>
 
                   {/* Micro Footer Indicator */}
-                  <div className="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between text-[10px] font-mono text-zinc-300 bg-black/80 backdrop-blur-md px-3 py-1.5 rounded-lg border border-[#1F1F23]">
-                    <span className="flex items-center gap-1.5 text-zinc-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-zinc-300" />
+                  <div className="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between text-xs font-medium text-zinc-200 bg-black/85 backdrop-blur-md px-3 py-1.5 rounded-lg border border-[#27272A]">
+                    <span className="flex items-center gap-1.5 text-zinc-200">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                       <span>Ovozli tushuntirish</span>
                     </span>
-                    <span className="text-zinc-400 group-hover:text-white transition-colors">Ko‘rish uchun bosing →</span>
+                    <span className="text-zinc-300 group-hover:text-white transition-colors">Ko‘rish uchun bosing →</span>
                   </div>
                 </div>
 
                 {/* Bottom Quick Chapters */}
-                <div className="mt-4 pt-3.5 border-t border-[#1F1F23] flex flex-wrap items-center gap-1.5 text-[10px] font-mono text-[#71717A]">
-                  <span className="text-zinc-600">Mavzular (2:15):</span>
-                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">00:18 2FA PIN & Keshbek</span>
-                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">00:42 Geo-Radar & Avto-Blok</span>
-                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">01:08 AI Yordamchi</span>
-                  <span className="rounded border border-[#1F1F23] bg-black/50 px-2 py-0.5 text-zinc-400">01:29 Xarita & 58mm Printer</span>
+                <div className="mt-4 pt-3.5 border-t border-[#1F1F23] flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-zinc-400">
+                  <span className="text-zinc-400 font-semibold">Mavzular (2:15):</span>
+                  <span className="rounded-md border border-[#27272A] bg-black/60 px-2.5 py-0.5 text-zinc-300">
+                    <span className="font-mono text-emerald-400 mr-1">00:18</span>2FA PIN &amp; Keshbek
+                  </span>
+                  <span className="rounded-md border border-[#27272A] bg-black/60 px-2.5 py-0.5 text-zinc-300">
+                    <span className="font-mono text-emerald-400 mr-1">00:42</span>Geo-Radar &amp; Avto-Blok
+                  </span>
+                  <span className="rounded-md border border-[#27272A] bg-black/60 px-2.5 py-0.5 text-zinc-300">
+                    <span className="font-mono text-emerald-400 mr-1">01:08</span>AI Yordamchi
+                  </span>
+                  <span className="rounded-md border border-[#27272A] bg-black/60 px-2.5 py-0.5 text-zinc-300">
+                    <span className="font-mono text-emerald-400 mr-1">01:29</span>Xarita &amp; 58mm Printer
+                  </span>
                 </div>
               </div>
 
@@ -700,24 +708,24 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
               <div className="md:col-span-5 rounded-2xl border border-[#1F1F23] border-t-white/[0.11] bg-[#0A0A0C]/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(0,0,0,0.78)] hover:border-indigo-400/30 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(99,102,241,0.08)] transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-300">
+                    <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#27272A] bg-black/70 px-2.5 py-1 text-xs font-medium text-zinc-200">
                       <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]" />
                       <span>AslCheck Yordamchi • Faol</span>
                     </span>
-                    <span className="text-[10px] font-mono text-[#71717A]">Gemini 2.5</span>
+                    <span className="text-xs font-mono text-zinc-400">Gemini 2.5</span>
                   </div>
 
-                  <h3 className="text-base font-semibold tracking-tight">
+                  <h3 className="text-lg font-bold tracking-tight">
                     <span className="text-white">AslCheck Yordamchi</span>{' '}
-                    <span className="text-[#71717A]">— tarkib tahlili</span>
+                    <span className="text-zinc-400 font-semibold">— tarkib tahlili</span>
                   </h3>
-                  <p className="mt-1.5 text-xs text-[#71717A] leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-zinc-300/90 leading-relaxed">
                     Mahsulot standarti, E-qo‘shimchalar va laboratoriya parametrlari bo‘yicha jonli o‘zbekcha ovozli aqlli tahlilchi.
                   </p>
                 </div>
 
-                {/* Gemini AI Ovoz To'lqini: Nozik ko'k-binafsha nur */}
-                <div className="my-4 rounded-xl border border-[#1F1F23] bg-black/60 p-3.5 flex items-center justify-between">
+                {/* Gemini AI Ovoz To'lqini */}
+                <div className="my-4 rounded-xl border border-[#27272A] bg-black/70 p-3.5 flex items-center justify-between">
                   <div className="flex items-center space-x-1.5">
                     {[40, 75, 55, 90, 65, 80, 45, 95, 60, 85, 50, 70].map((h, i) => (
                       <div
@@ -727,36 +735,36 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
                       />
                     ))}
                   </div>
-                  <span className="text-[10px] font-mono text-indigo-300/80">AI Ovoz to‘lqini</span>
+                  <span className="text-xs font-medium text-indigo-300">AI Ovoz to‘lqini</span>
                 </div>
 
                 {/* Question Chips */}
-                <div className="space-y-1.5 mb-4">
+                <div className="space-y-2 mb-4">
                   <button
                     type="button"
                     onClick={() => onNavigateToAi?.("Tog' asali tarkibida qanday vitaminlar va tabiiy fermentlar bor?")}
-                    className="w-full text-left truncate rounded-lg border border-[#1F1F23] bg-black/50 hover:bg-[#141418] hover:border-[#27272A] px-3 py-2 text-[11px] text-zinc-300 transition-colors"
+                    className="w-full text-left truncate rounded-lg border border-[#27272A] bg-black/60 hover:bg-[#141418] hover:border-indigo-400/40 px-3.5 py-2.5 text-xs font-medium text-zinc-200 transition-colors"
                   >
-                    "Asal tabiiyligini qanday tekshiradi?"
+                    &ldquo;Asal tabiiyligini qanday tekshiradi?&rdquo;
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigateToAi?.("Oziq-ovqat mahsulotlaridagi E-raqamlar xavfli ekanligini qanday bilish mumkin?")}
-                    className="w-full text-left truncate rounded-lg border border-[#1F1F23] bg-black/50 hover:bg-[#141418] hover:border-[#27272A] px-3 py-2 text-[11px] text-zinc-300 transition-colors"
+                    className="w-full text-left truncate rounded-lg border border-[#27272A] bg-black/60 hover:bg-[#141418] hover:border-indigo-400/40 px-3.5 py-2.5 text-xs font-medium text-zinc-200 transition-colors"
                   >
-                    "E-moddalar va allergenlar tahlili"
+                    &ldquo;E-moddalar va allergenlar tahlili&rdquo;
                   </button>
                 </div>
 
-                {/* Primary CTA button: Pure White with Ethereal Aura */}
+                {/* Primary CTA button */}
                 <button
                   type="button"
                   onClick={() => onNavigateToAi?.()}
-                  className="w-full inline-flex items-center justify-center space-x-2 rounded-xl bg-white text-black font-semibold py-3 text-xs shadow-[0_0_30px_rgba(255,255,255,0.18)] hover:bg-[#F4F4F5] hover:shadow-[0_0_35px_rgba(255,255,255,0.28)] transition-all min-h-[42px]"
+                  className="w-full inline-flex items-center justify-center space-x-2 rounded-xl bg-white text-black font-semibold py-3 text-sm shadow-[0_0_30px_rgba(255,255,255,0.18)] hover:bg-[#F4F4F5] hover:shadow-[0_0_35px_rgba(255,255,255,0.28)] transition-all min-h-[44px]"
                 >
-                  <AiCoreIcon className="h-3.5 w-3.5 text-black" />
+                  <AiCoreIcon className="h-4 w-4 text-black" />
                   <span>AI bilan muloqot</span>
-                  <ArrowRight className="h-3 w-3 text-black" />
+                  <ArrowRight className="h-3.5 w-3.5 text-black" />
                 </button>
               </div>
 
@@ -764,31 +772,31 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
               <div className="md:col-span-6 rounded-2xl border border-[#1F1F23] border-t-white/[0.11] bg-[#0A0A0C]/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(0,0,0,0.78)] hover:border-amber-400/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(245,158,11,0.05)] transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-300">
-                      <KeyRound className="h-3 w-3 text-zinc-400" />
-                      <span>2FA Skretch-PIN & Geo-Radar</span>
+                    <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#27272A] bg-black/70 px-2.5 py-1 text-xs font-medium text-zinc-200">
+                      <KeyRound className="h-3.5 w-3.5 text-amber-400" />
+                      <span>2FA Skretch-PIN &amp; Geo-Radar</span>
                     </span>
-                    <span className="text-[10px] font-mono text-[#71717A]">Real-vaqt</span>
+                    <span className="text-xs font-medium text-zinc-400">Real-vaqt</span>
                   </div>
 
-                  <h3 className="text-base font-semibold tracking-tight">
+                  <h3 className="text-lg font-bold tracking-tight">
                     <span className="text-white">Anti-kontrafakt</span>{' '}
-                    <span className="text-[#71717A]">va 2FA klon himoyasi</span>
+                    <span className="text-zinc-400 font-semibold">va 2FA klon himoyasi</span>
                   </h3>
-                  <p className="mt-1.5 text-xs text-[#71717A] leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-zinc-300/90 leading-relaxed">
                     Tashqi QR-kod 20 ta qalbaki qutiga ko‘chirilsa ham, qadoq ichidagi maxfiy Skretch-PIN va viloyatlararo Impossible Travel radari qalloblikni fosh qiladi.
                   </p>
                 </div>
 
                 <div className="mt-5 pt-3.5 border-t border-[#1F1F23] flex items-center justify-between text-xs">
                   <div className="flex items-center space-x-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-400" />
-                    <span className="text-[11px] font-mono text-[#71717A]">4 viloyat anomal filtr</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                    <span className="text-xs font-medium text-zinc-400">4 viloyat anomal filtr</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => handleDemoClick('ASL-2026-999')}
-                    className="text-[11px] text-zinc-300 hover:text-white font-medium underline underline-offset-4 transition-colors"
+                    className="text-xs text-zinc-200 hover:text-white font-semibold underline underline-offset-4 transition-colors"
                   >
                     Klon radarini sinash →
                   </button>
@@ -799,32 +807,32 @@ export const VerifyPage: React.FC<VerifyPageProps> = ({
               <div className="md:col-span-6 rounded-2xl border border-[#1F1F23] border-t-white/[0.11] bg-[#0A0A0C]/80 backdrop-blur-xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_16px_45px_rgba(0,0,0,0.78)] hover:border-sky-400/25 hover:shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(56,189,248,0.06)] transition-all duration-300">
                 <div>
                   <div className="flex items-center justify-between mb-3.5">
-                    <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#1F1F23] bg-black/60 px-2.5 py-0.5 text-[10px] font-mono text-zinc-300">
-                      <Factory className="h-3 w-3 text-zinc-400" />
+                    <span className="inline-flex items-center space-x-1.5 rounded-md border border-[#27272A] bg-black/70 px-2.5 py-1 text-xs font-medium text-zinc-200">
+                      <Factory className="h-3.5 w-3.5 text-sky-400" />
                       <span>B2B Tizim Integratsiyasi</span>
                     </span>
-                    <span className="text-[10px] font-mono text-[#71717A]">Tezkor B2B</span>
+                    <span className="text-xs font-medium text-zinc-400">Tezkor B2B</span>
                   </div>
 
-                  <h3 className="text-base font-semibold tracking-tight">
+                  <h3 className="text-lg font-bold tracking-tight">
                     <span className="text-white">Korxona partiyalari</span>{' '}
-                    <span className="text-[#71717A]">& QR generator</span>
+                    <span className="text-zinc-400 font-semibold">&amp; QR generator</span>
                   </h3>
-                  <p className="mt-1.5 text-xs text-[#71717A] leading-relaxed">
+                  <p className="mt-2 text-xs sm:text-sm text-zinc-300/90 leading-relaxed">
                     Ishlab chiqaruvchilar uchun xavfsiz unikal QR-kodlar va maxfiy PIN generatsiyasi, partiya sertifikatsiyasi hamda reyestr boshqaruvi.
                   </p>
                 </div>
 
                 <div className="mt-5 pt-3.5 border-t border-[#1F1F23] flex items-center justify-between text-xs">
-                  <span className="text-[11px] font-mono text-[#71717A]">A4 Chop etish • Excel import</span>
+                  <span className="text-xs font-medium text-zinc-400">58mm Printer • Excel import</span>
                   {onNavigateToProducer && (
                     <button
                       type="button"
                       onClick={onNavigateToProducer}
-                      className="text-[11px] text-zinc-300 hover:text-white font-medium flex items-center gap-1 transition-colors"
+                      className="text-xs text-zinc-200 hover:text-white font-semibold flex items-center gap-1 transition-colors"
                     >
                       <span>Korxona kabinetiga o‘tish</span>
-                      <ArrowRight className="h-3 w-3" />
+                      <ArrowRight className="h-3.5 w-3.5" />
                     </button>
                   )}
                 </div>

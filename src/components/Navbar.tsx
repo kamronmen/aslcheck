@@ -54,7 +54,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 PRO
               </span>
             </div>
-            <span className="hidden text-[10px] sm:text-[11px] text-[#71717A] md:block">
+            <span className="hidden text-[11px] sm:text-xs text-zinc-400 md:block">
               Mahsulot haqiqiyligini tekshirish platformasi
             </span>
           </div>
@@ -62,15 +62,15 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Center / Right: 3 Segmented Tabs & Actions */}
         <div className="flex items-center space-x-1.5 sm:space-x-2.5 min-w-0">
-          <nav className="flex rounded-lg border border-[#1F1F23] bg-[#0A0A0C] p-0.5 sm:p-1 max-w-full">
+          <nav className="flex rounded-lg border border-[#27272A] bg-[#0A0A0C] p-0.5 sm:p-1 max-w-full">
             {/* 1. Tekshirish Tab */}
             <button
               type="button"
               onClick={() => setActiveTab('verify')}
-              className={`flex items-center space-x-1 sm:space-x-1.5 rounded-md px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${
+              className={`flex items-center space-x-1 sm:space-x-1.5 rounded-md px-2.5 sm:px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all ${
                 activeTab === 'verify'
                   ? 'bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.18)] font-semibold'
-                  : 'text-[#71717A] hover:text-white hover:bg-white/5'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
             >
               <CheckCircle2 className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" strokeWidth={1.75} />
@@ -81,15 +81,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('ai')}
-              className={`relative flex items-center space-x-1 sm:space-x-1.5 rounded-md px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${
+              className={`relative flex items-center space-x-1 sm:space-x-1.5 rounded-md px-2.5 sm:px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all ${
                 activeTab === 'ai'
                   ? 'bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.18)] font-semibold'
-                  : 'text-[#71717A] hover:text-white hover:bg-white/5'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
             >
               <AiCoreIcon
-                className={`h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0 ${
-                  activeTab === 'ai' ? 'text-black' : 'text-zinc-400'
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  activeTab === 'ai' ? 'text-black' : 'text-zinc-300'
                 }`}
                 strokeWidth={1.75}
               />
@@ -101,13 +101,13 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setActiveTab('producer')}
-              className={`flex items-center space-x-1 sm:space-x-1.5 rounded-md px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium whitespace-nowrap transition-all ${
+              className={`flex items-center space-x-1 sm:space-x-1.5 rounded-md px-2.5 sm:px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-all ${
                 activeTab === 'producer'
                   ? 'bg-white text-black shadow-[0_0_20px_rgba(255,255,255,0.18)] font-semibold'
-                  : 'text-[#71717A] hover:text-white hover:bg-white/5'
+                  : 'text-zinc-300 hover:text-white hover:bg-white/5'
               }`}
             >
-              <Factory className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" strokeWidth={1.75} />
+              <Factory className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
               <span className="hidden sm:inline">Ishlab chiqaruvchi</span>
               <span className="sm:hidden">Kabinet</span>
             </button>
